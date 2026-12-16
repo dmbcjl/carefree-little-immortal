@@ -1,0 +1,11 @@
+{
+  "id": "obsidian-linter",
+  "name": "Linter",
+  "version": "1.35.0",
+  "minAppVersion": "1.14.4",
+  "description": "整理筆記的格式與樣式。可格式化 YAML 標籤、別名、陣列與中繼資料，以及註腳、標題、間距、數學區塊、清單、斜體、粗體等 Markdown 內容，也可透過自訂規則處理更多格式。",
+  "author": "Victor Tao",
+  "authorUrl": "https://github.com/platers",
+  "helpUrl": "https://platers.github.io/obsidian-linter/",
+  "isDesktopOnly": false
+}

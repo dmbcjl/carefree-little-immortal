@@ -1,0 +1,11 @@
+{
+    "author": "Vinzent",
+    "authorUrl": "https://github.com/Vinzent03",
+    "id": "obsidian-git",
+    "name": "Git",
+    "description": "整合 Git 版本控制，支援自動備份與其他進階功能。",
+    "isDesktopOnly": false,
+    "fundingUrl": "https://ko-fi.com/vinzent",
+    "version": "2.44.0",
+    "minAppVersion": "1.13.0"
+}

@@ -1,0 +1,59 @@
+{
+  "data_version": 2,
+  "command_timeout": 5,
+  "templates_folder": "範本",
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "folder",
+  "only_trigger_for_matching_files": true,
+  "auto_jump_to_cursor": false,
+  "jump_to_cursor_after_file_name": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "folder_templates": [
+    {
+      "folder": "人物",
+      "template": "範本/人物.md"
+    },
+    {
+      "folder": "卷章",
+      "template": "範本/卷章.md"
+    },
+    {
+      "folder": "兵器",
+      "template": "範本/兵器.md"
+    },
+    {
+      "folder": "法寶",
+      "template": "範本/法寶.md"
+    },
+    {
+      "folder": "武技",
+      "template": "範本/武技.md"
+    },
+    {
+      "folder": "法術",
+      "template": "範本/法術.md"
+    },
+    {
+      "folder": "/",
+      "template": "範本/預設.md"
+    }
+  ],
+  "file_templates": [],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [
+    {
+      "folder": "範本"
+    },
+    {
+      "folder": "程式"
+    },
+    {
+      "folder": "設定"
+    }
+  ]
+}

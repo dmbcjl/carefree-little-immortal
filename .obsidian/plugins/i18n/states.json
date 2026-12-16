@@ -1,0 +1,54 @@
+{
+    "plugins": {
+        "obsidian-style-settings": {
+            "id": "obsidian-style-settings",
+            "isApplied": true,
+            "pluginVersion": "1.0.9",
+            "translationVersion": "1.0.1"
+        },
+        "obsidian42-brat": {
+            "id": "obsidian42-brat",
+            "isApplied": true,
+            "pluginVersion": "2.2.0",
+            "translationVersion": "2.2.0"
+        },
+        "templater-obsidian": {
+            "id": "templater-obsidian",
+            "isApplied": true,
+            "pluginVersion": "2.27.0",
+            "translationVersion": "2.27.0"
+        },
+        "obsidian-git": {
+            "id": "obsidian-git",
+            "isApplied": true,
+            "pluginVersion": "2.44.0",
+            "translationVersion": "2.44.0"
+        },
+        "obsidian-linter": {
+            "id": "obsidian-linter",
+            "isApplied": true,
+            "pluginVersion": "1.35.0",
+            "translationVersion": "1.35.0"
+        },
+        "quickadd": {
+            "id": "quickadd",
+            "isApplied": true,
+            "pluginVersion": "2.35.0",
+            "translationVersion": "2.35.0"
+        },
+        "dataview": {
+            "id": "dataview",
+            "isApplied": true,
+            "pluginVersion": "0.5.68",
+            "translationVersion": "0.5.68"
+        }
+    },
+    "themes": {
+        "ITS Theme": {
+            "id": "ITS Theme",
+            "isApplied": true,
+            "pluginVersion": "1.4.35",
+            "translationVersion": "1.0.1"
+        }
+    }
+}

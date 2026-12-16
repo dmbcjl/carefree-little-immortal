@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "zYgXAZYOXbw0LEPlybKHVnJ6JYP4oTcm": {
+      "id": "zYgXAZYOXbw0LEPlybKHVnJ6JYP4oTcm",
+      "plugin": "ITS Theme",
+      "title": "ITS Theme",
+      "type": "theme",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "3f04ef0ec072cde2fa740fe2adb9d32a096556ae2c073cb031e8cd3606f8eb49",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "2ef96aad2ef96aad2ef96aad2ef96aad"
+      },
+      "updatedAt": 1797390667130,
+      "createdAt": 1797390667130
+    },
+    "EIaGBA7ZVGZnEPLMsxQaGZGQf-4EUrgT": {
+      "id": "EIaGBA7ZVGZnEPLMsxQaGZGQf-4EUrgT",
+      "plugin": "obsidian42-brat",
+      "title": "[zh-tw] BRAT",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "0454f88916e909f4d06d990d5a21b8384612671453590c0ca702e5d5711b4cff",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "5ecac28a5ecac28a5ecac28a5ecac28a"
+      },
+      "updatedAt": 1797390667292,
+      "createdAt": 1797390667292
+    },
+    "f7q3PIT4oDpstmykvFKwIDj8eNbGUTkc": {
+      "id": "f7q3PIT4oDpstmykvFKwIDj8eNbGUTkc",
+      "plugin": "obsidian-git",
+      "title": "[zh-tw] Git",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "af0978a281d4f942cd65803aca2e784e857de8b0f434811e8a8ac80087427dbd",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "3fc2cb533fc2cb533fc2cb533fc2cb53"
+      },
+      "updatedAt": 1797390667301,
+      "createdAt": 1797390667301
+    },
+    "SZxqbF9Hja4SgrEz2SXJPh6stQ9c_WNU": {
+      "id": "SZxqbF9Hja4SgrEz2SXJPh6stQ9c_WNU",
+      "plugin": "obsidian-style-settings",
+      "title": "Style Settings",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "6a1a3d2724fdb6ab7a3185e757dea8f85486762c4d0fb02ba0f0ef5bd7ff4c2d",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "5fc2c46d5fc2c46d5fc2c46d5fc2c46d"
+      },
+      "updatedAt": 1797390667304,
+      "createdAt": 1797390667304
+    },
+    "SnkCSC-YnvaoZCgzbYY061NMs5mjSJ6k": {
+      "id": "SnkCSC-YnvaoZCgzbYY061NMs5mjSJ6k",
+      "plugin": "templater-obsidian",
+      "title": "[zh-tw] Templater",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "3500492a327c1b4cc4da9567ff417c35f116903f3684a5b098f68c04765abd59",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "7ca95f077ca95f077ca95f077ca95f07"
+      },
+      "updatedAt": 1797390667307,
+      "createdAt": 1797390667307
+    },
+    "WFOyzIIwz_70QVDlv27N8alHg1l0uzMZ": {
+      "id": "WFOyzIIwz_70QVDlv27N8alHg1l0uzMZ",
+      "plugin": "quickadd",
+      "title": "[zh-tw] QuickAdd",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "413d9f0348e0750c7291bca07c72edad11c6138e549df5978b3be42347e7ead8",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "432fc122432fc122432fc122432fc122"
+      },
+      "updatedAt": 1797390667317,
+      "createdAt": 1797390667317
+    },
+    "Ee6L7cvMreVEUk1q6CRQO3CVmIG1KG8j": {
+      "id": "Ee6L7cvMreVEUk1q6CRQO3CVmIG1KG8j",
+      "plugin": "obsidian-linter",
+      "title": "[zh-tw] Linter",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "53feea0ee3be17e4448c303c87cebd0e6496f86c78ac8b918472b813b405547d",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "3faf2f8c3faf2f8c3faf2f8c3faf2f8c"
+      },
+      "updatedAt": 1797390667510,
+      "createdAt": 1797390667510
+    },
+    "CHbjyqRjPlwR-RVGlwGPviU2jgHAWbsD": {
+      "id": "CHbjyqRjPlwR-RVGlwGPviU2jgHAWbsD",
+      "plugin": "dataview",
+      "title": "[zh-tw] Dataview",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "86d96851f243bb6b80604fa01701ba1a6808d0a8fc2b00b9ab57f3504ed8c6eb",
+      "cloud": {
+        "owner": "Chico890921",
+        "repo": "obsidian-translations",
+        "hash": "11cb8dea11cb8dea11cb8dea11cb8dea"
+      },
+      "updatedAt": 1797410451049,
+      "createdAt": 1797410451049
+    }
+  }
+}

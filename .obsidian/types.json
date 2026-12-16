@@ -1,0 +1,10 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "volume": "number",
+    "date": "date",
+    "draft": "checkbox"
+  }
+}

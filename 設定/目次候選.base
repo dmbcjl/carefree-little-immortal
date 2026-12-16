@@ -1,0 +1,6 @@
+views:
+  - type: table
+    name: 檢視
+    filters:
+      and:
+        - file.folder == "卷章/目次"

@@ -1,0 +1,11 @@
+{
+  "processAllNotesOnStartup": false,
+  "createMissingProperties": false,
+  "unlistedProperties": "keep",
+  "templates": [
+    {
+      "folder": "人物",
+      "properties": "title,aliases,fileClass"
+    }
+  ]
+}

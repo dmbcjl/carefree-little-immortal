@@ -1,0 +1,223 @@
+{
+  "defaultFlags": "g",
+  "historyLimit": 10,
+  "showPreview": true,
+  "defaultSelectionOnly": false,
+  "vaultExcludeGlobs": "",
+  "vaultMatchTimeoutMs": 2000,
+  "vaultApplyWarnFiles": 1000,
+  "lastVaultReplace": {
+    "startedAt": 1797430134190,
+    "pattern": "持有者",
+    "flags": "g",
+    "replacement": "擁有者",
+    "files": [
+      {
+        "path": "法寶/落寶金錢.md",
+        "afterHash": 1522603572,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 158,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/土靈笛.md",
+        "afterHash": 3633496690,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/拘木令.md",
+        "afterHash": 2988135262,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/解木令.md",
+        "afterHash": 1648012645,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/啟木令.md",
+        "afterHash": 3113098769,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/先天太幻圖.md",
+        "afterHash": 1362718043,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 159,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/紫犀釵.md",
+        "afterHash": 908770297,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/辟邪霹靂.md",
+        "afterHash": 1216853063,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 158,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "法寶/冰麒麟.md",
+        "afterHash": 1414728046,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/劍/聚寶劍.md",
+        "afterHash": 327145559,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/弓/木母弓.md",
+        "afterHash": 668144442,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/錘/破元棒.md",
+        "afterHash": 2012459059,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/錘/短錘.md",
+        "afterHash": 4172974435,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 156,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/罩/紫雷罩.md",
+        "afterHash": 2097295185,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "兵器/刃/碧波刃.md",
+        "afterHash": 425526679,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 157,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "範本/法寶.md",
+        "afterHash": 4218452473,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 150,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      },
+      {
+        "path": "範本/兵器.md",
+        "afterHash": 4218452473,
+        "matchCount": 1,
+        "edits": [
+          {
+            "index": 150,
+            "before": "持有者",
+            "after": "擁有者"
+          }
+        ]
+      }
+    ]
+  },
+  "recentPatterns": [],
+  "ruleSets": []
+}
