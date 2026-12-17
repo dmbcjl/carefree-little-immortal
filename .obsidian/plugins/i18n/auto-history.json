@@ -1,5 +1,19 @@
 [
   {
+    "id": "1797487839415",
+    "time": 1797487839415,
+    "trigger": "startup",
+    "summary": {
+      "total": 3,
+      "success": 0,
+      "error": 0,
+      "skipped": 2,
+      "discovered": 0,
+      "upToDate": 0
+    },
+    "details": "[{\"id\":\"regex-replace\",\"type\":\"plugin\",\"name\":\"regex-replace\",\"status\":\"processing\",\"sourceRepo\":\"yunrr/obsidian-translations\",\"targetVersion\":\"1.0.1\",\"scoreBreakdown\":{\"version\":25,\"popularity\":3,\"freshness\":5,\"total\":33}}]"
+  },
+  {
     "id": "1797485472387",
     "time": 1797485472387,
     "trigger": "discovery",

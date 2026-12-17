@@ -128,6 +128,38 @@
       },
       "updatedAt": 1797410451049,
       "createdAt": 1797410451049
+    },
+    "bHwBFCh5l4c8qh7KOxYB5cfWbhvEKWYJ": {
+      "id": "bHwBFCh5l4c8qh7KOxYB5cfWbhvEKWYJ",
+      "plugin": "regex-replace",
+      "title": "Regex Replace",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "31001718a967c38357e381a820ee2d509b0670e544b8c59cb12c61ccb4604e5b",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "20745e1520745e1520745e1520745e15"
+      },
+      "updatedAt": 1797487837421,
+      "createdAt": 1797487837421
+    },
+    "hkt_xeKmXdeo5H2jWDpgfoYGGo0DFAZh": {
+      "id": "hkt_xeKmXdeo5H2jWDpgfoYGGo0DFAZh",
+      "plugin": "relations",
+      "title": "Relations",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": false,
+      "checksum": "0fa40b95ed51c31cfd71eea3f7f7cb71f4d03c7db125865f997c14b5ba910def",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "488504b4488504b4488504b4488504b4"
+      },
+      "updatedAt": 1797489415366,
+      "createdAt": 1797489415366
     }
   }
 }

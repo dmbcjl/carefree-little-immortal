@@ -9,5 +9,7 @@
   "templater-obsidian",
   "obsidian42-brat",
   "i18n",
-  "regex-replace"
+  "regex-replace",
+  "vscode-editor",
+  "nested-properties"
 ]

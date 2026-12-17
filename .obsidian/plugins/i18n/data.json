@@ -1,17 +1,17 @@
 {
   "agreement": true,
-  "language": "zh-tw",
+  "language": "zh-cn",
   "checkUpdates": true,
   "searchText": "",
   "sort": "0",
   "author": "",
   "mode": 0,
   "automaticUpdate": true,
-  "llmApi": "openai",
+  "llmApi": "ollama",
   "llmResponseFormat": "text",
   "llmReasoningEffort": "none",
-  "llmLanguage": "简体中文",
-  "llmStyle": "无",
+  "llmLanguage": "zh-cn",
+  "llmStyle": "Adopt a highly formal, precise, and authoritative technical tone. Strictly use industry-standard software terminology and ecosystem-specific terms. Avoid colloquialisms. Perfect for complex plugin settings, API documentation, or advanced feature descriptions where accuracy is paramount.",
   "llmBatchSize": 10,
   "llmConcurrencyLimit": 3,
   "llmTimeout": 60000,
@@ -50,7 +50,7 @@
       "name": "Default",
       "url": "http://localhost:11434",
       "key": "",
-      "model": "",
+      "model": "kaelri/hy-mt2:1.8b",
       "useCustomPrice": false,
       "priceInput": 0,
       "priceOutput": 0
@@ -413,5 +413,5 @@
   ],
   "autoExcludeList": [],
   "autoScanMode": "incremental",
-  "lastAutoCheckTime": 1797485472385
+  "lastAutoCheckTime": 1797487839407
 }

@@ -41,6 +41,18 @@
             "isApplied": true,
             "pluginVersion": "0.5.68",
             "translationVersion": "0.5.68"
+        },
+        "regex-replace": {
+            "id": "regex-replace",
+            "isApplied": true,
+            "pluginVersion": "1.5.0",
+            "translationVersion": "1.0.1"
+        },
+        "relations": {
+            "id": "relations",
+            "isApplied": true,
+            "pluginVersion": "0.30.0",
+            "translationVersion": "1.0.0"
         }
     },
     "themes": {

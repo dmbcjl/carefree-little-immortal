@@ -5,7 +5,11 @@
   "templates": [
     {
       "folder": "人物",
-      "properties": "title,aliases,fileClass"
+      "properties": "title,aliases,gender,affiliation,debut,kith,fileClass"
+    },
+    {
+      "folder": "卷章",
+      "properties": "title,aliases,volume,date,fileClass"
     }
   ]
 }

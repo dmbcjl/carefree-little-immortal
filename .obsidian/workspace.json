@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "範本/人物.md",
+                "file": "人物/崔小玄.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "人物"
+              "title": "崔小玄"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "程式/卷章目次.md",
+                "file": "人物/崔小玄.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "卷章目次"
+              "title": "崔小玄"
             }
           }
         ],
@@ -214,49 +214,52 @@
       "templater-obsidian:Templater": false,
       "obsidian42-brat:BRAT": false,
       "i18n:common.i18n": false,
-      "obsidian-git:開啟 Git 原始碼控制": false
+      "obsidian-git:開啟 Git 原始碼控制": false,
+      "relations:Open Relations graph": false,
+      "relations:打开关系图谱": false,
+      "vscode-editor:新建程式碼檔案": false
     }
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "卷章/出山.md",
-    "程式/卷章目次.md",
-    "範本/卷章.md",
+    "門派/玄教.md",
+    "人物/崔小玄.md",
+    "程式/增添關係.md",
+    "程式/增添所屬.md",
+    "人物/乙鶴道長.md",
     "人物/程水若.md",
-    "2006-08-03.md",
+    "人物/崔采婷.md",
+    "人物/程兆琦.md",
+    "人物/婀妍.md",
+    "範本/人物.md",
+    "人物/飛蘿.md",
+    "人物/李夢棠.md",
+    "人物/武翩躚.md",
+    "人物/夏小婉.md",
+    "人物/小妖后.md",
+    "人物/玄玄子.md",
+    "人物/淵乙.md",
+    "程式/欄目增補.md",
+    "程式/人物關係/YAML規格.md",
+    "程式/門派人物.md",
+    "程式/新增與地.md",
+    "程式/增添經歷.md",
+    "程式/人物關係/view.js",
+    "程式/人物關係/README.md",
+    "程式/人物關係/遷移.md",
+    "程式/人物關係",
+    "範本/卷章.md",
+    "程式/卷章目次.md",
     "圖片/0112.jpg",
     "圖片/0111.jpg",
     "圖片/0110.jpg",
     "圖片",
-    "兵器/錘/短錘.md",
-    "人物/武翩躚.md",
-    "兵器/劍/聚寶劍.md",
-    "法寶/落寶金錢.md",
     "兵器/劍",
-    "人物/小妖后.md",
-    "兵器/錘/破元棒.md",
-    "人物/李夢棠.md",
-    "兵器/弓/木母弓.md",
     "兵器/弓",
-    "人物/夏小婉.md",
     "兵器/錘",
-    "法寶/土靈笛.md",
-    "人物/婀妍.md",
-    "兵器/罩/紫雷罩.md",
     "兵器/罩",
-    "法寶/啟木令.md",
-    "法寶/先天太幻圖.md",
-    "法寶/冰麒麟.md",
-    "法寶/紫犀釵.md",
-    "法寶/辟邪霹靂.md",
-    "法寶/解木令.md",
-    "法寶/拘木令.md",
-    "法術/逆相六合符道.md",
-    "人物/飛蘿.md",
     "法術",
     "設定/目次候選.base",
-    "武技",
-    "法寶",
-    "兵器/刃"
+    "武技"
   ]
 }

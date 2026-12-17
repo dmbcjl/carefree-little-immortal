@@ -59,6 +59,95 @@
               }
             ]
           }
+        },
+        {
+          "id": "3933bcff-466a-4761-9ac2-1e97c9bc0d61",
+          "name": "新增輿地",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "新增輿地",
+            "id": "5ebdb209-603e-441b-b883-0caf5a8a5f9f",
+            "commands": [
+              {
+                "name": "程式/新增與地.md",
+                "type": "UserScript",
+                "id": "08767066-35df-462b-aed8-35801b576b87",
+                "path": "程式/新增與地.md",
+                "settings": {}
+              }
+            ]
+          }
+        }
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "fffd3680-ded2-4012-8dd8-c077a8d076e9",
+      "name": "補輯",
+      "type": "Multi",
+      "command": false,
+      "choices": [
+        {
+          "id": "b369e9cf-366d-4dbe-8070-455bb85f2143",
+          "name": "欄目增補",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "欄目增補",
+            "id": "2c2b221a-e094-4a4b-86ce-9e7cdfe36ee6",
+            "commands": [
+              {
+                "name": "程式/欄目增補.md",
+                "type": "UserScript",
+                "id": "a3df5335-df69-4b0e-88b7-12091f478883",
+                "path": "程式/欄目增補.md",
+                "settings": {}
+              }
+            ]
+          }
+        },
+        {
+          "id": "095f5769-8d49-46af-8ed3-ebdadc732d67",
+          "name": "增添關係",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "增添關係",
+            "id": "0a9105dc-9612-4963-b4ce-ac14a6324964",
+            "commands": [
+              {
+                "name": "程式/增添關係.md",
+                "type": "UserScript",
+                "id": "ffe10606-701e-4441-a4d6-ce9b42c76105",
+                "path": "程式/增添關係.md",
+                "settings": {}
+              }
+            ]
+          }
+        },
+        {
+          "id": "72c6ea42-c596-42e5-8028-177e57aa2520",
+          "name": "增添經歷",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "增添經歷",
+            "id": "31fe50c6-556c-4c41-a192-7f5e119cbcd8",
+            "commands": [
+              {
+                "name": "程式/增添經歷.md",
+                "type": "UserScript",
+                "id": "eccb8752-57ef-47ff-a3ab-c8e98acf1d50",
+                "path": "程式/增添經歷.md",
+                "settings": {}
+              }
+            ]
+          }
         }
       ],
       "collapsed": false
