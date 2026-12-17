@@ -90,6 +90,26 @@
       "command": false,
       "choices": [
         {
+          "id": "7112cf70-2e38-48a5-90b2-136c9fe5fde8",
+          "name": "增添所屬",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "增添所屬",
+            "id": "f4adc909-8e6e-414e-9e45-e6b9aa8e0219",
+            "commands": [
+              {
+                "name": "程式/增添所屬.md",
+                "type": "UserScript",
+                "id": "22adf130-4a21-4e98-a4c8-796530aca6c7",
+                "path": "程式/增添所屬.md",
+                "settings": {}
+              }
+            ]
+          }
+        },
+        {
           "id": "b369e9cf-366d-4dbe-8070-455bb85f2143",
           "name": "欄目增補",
           "type": "Macro",

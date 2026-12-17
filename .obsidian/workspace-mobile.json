@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "奇物/異獸/山魎.md",
+                "file": "奇物/精怪/土精.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "山魎"
+              "title": "土精"
             }
           }
         ]
@@ -37,7 +37,7 @@
           "type": "file-explorer",
           "state": {
             "sortOrder": "alphabetical",
-            "autoReveal": false,
+            "autoReveal": true,
             "showSearch": false,
             "searchQuery": ""
           },
@@ -117,7 +117,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "奇物/異獸/山魎.md",
+            "file": "法術/蟒藤術.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -164,6 +164,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "vscode-editor:新建程式碼檔案": false,
       "switcher:開啟快速切換": false,
       "graph:查看關聯圖": false,
       "canvas:建立新畫布": false,
@@ -179,34 +180,41 @@
   },
   "active": "ee27afd5c9f3dc20",
   "lastOpenFiles": [
+    "人物/雪涵.md",
+    "奇物/精怪/土精.md",
+    "武技/金罡斬.md",
+    "人物/夏小婉.md",
+    "人物/李夢棠.md",
     "人物/程水若.md",
-    "奇物/異獸/山魎.md",
-    "人物/程兆琦.md",
+    "武技/弄潮之舞.md",
+    "法術/蟒藤術.md",
+    "法術/泥沼術.md",
     "人物/崔小玄.md",
-    "人物/崔采婷.md",
-    "門派/玄教.md",
-    "門派",
-    "法術/水靈術.md",
-    "奇物/礦石/青瑛.md",
-    "奇物/礦石",
-    "奇物/異獸/火魅.md",
-    "奇物/異獸",
-    "奇物",
-    "輿地/山/迷蹤嶺.md",
-    "人物/乙鶴道長.md",
-    "卷章/目次/1.md",
-    "卷章/出山.md",
-    "人物/淵乙.md",
-    "範本/目次.md",
-    "範本/卷章.md",
-    "程式/新增目次.md",
-    "程式/卷章目次.md",
-    "人物/玄玄子.md",
-    "種族/玄狐.md",
-    "種族",
-    "卷章/目次/0.md",
+    "法術/陸地騰飛術.md",
+    "奇物/異獸/神焰獸.md",
     "輿地/山/千翠山.md",
-    "輿地/山",
-    "輿地"
+    "輿地/山/迷蹤嶺.md",
+    "輿地/山/逍遙峰.md",
+    "書冊/玄異志.md",
+    "奇物/礦石/琰精.md",
+    "卷章/目次/3.md",
+    "書冊",
+    "奇物/符籙/御巖符.md",
+    "奇物/異獸/金睛火猊.md",
+    "奇物/符籙/蓄焰符.md",
+    "奇物/符籙/未命名.md",
+    "奇物/符籙",
+    "奇物/異獸/無敵大將軍.md",
+    "奇物/異獸",
+    "組織/天道閣.md",
+    "組織",
+    "奇物/其他/醍醐香.md",
+    "奇物/礦石/雷紋石.md",
+    "奇物/其他",
+    "兵器/鏈",
+    "門派",
+    "奇物/礦石",
+    "奇物/精怪",
+    "奇物"
   ]
 }

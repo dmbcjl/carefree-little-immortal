@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/崔小玄.md",
+                "file": "人物/程兆琦.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "崔小玄"
+              "title": "程兆琦"
             }
           }
         ],
@@ -215,15 +215,13 @@
       "obsidian42-brat:BRAT": false,
       "i18n:common.i18n": false,
       "obsidian-git:開啟 Git 原始碼控制": false,
-      "relations:Open Relations graph": false,
-      "relations:打开关系图谱": false,
       "vscode-editor:新建程式碼檔案": false
     }
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "門派/玄教.md",
     "人物/崔小玄.md",
+    "門派/玄教.md",
     "程式/增添關係.md",
     "程式/增添所屬.md",
     "人物/乙鶴道長.md",

@@ -1,4 +1,7 @@
 {
   "ITS@@default-font": "'GenKiMin2 TW', 'GenKiMin2 TC'",
-  "ITS@@font": "'GenSekiGothic2 TW', 'GenSekiGothic2 TC'"
+  "ITS@@font": "'GenSekiGothic2 TW', 'GenSekiGothic2 TC'",
+  "ITS@@tables-center": true,
+  "ITS@@tables-wide": true,
+  "ITS@@dataview-table-auto": true
 }
