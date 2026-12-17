@@ -21,6 +21,8 @@ const warnings = new Set();
 const inverse = new Map([
   ["child", "parent"],
   ["parent", "child"],
+  ["master", "disciple"],
+  ["disciple", "master"],
   ["sibling", "sibling"],
   ["lover", "lover"],
   ["relative", "relative"],
@@ -206,6 +208,8 @@ function normalizeKith(record) {
       entry.status = "wife";
     }
     if (record.nature === "adoptive" && ["parent", "child"].includes(entry.role)) entry.status = "adopted";
+  } else if (record.relation === "mentorship") {
+    entry.role = record.role;
   } else if (record.relation === "sworn") {
     entry.role = record.role;
     entry.status = "sworn";
@@ -266,7 +270,7 @@ for (const owner of pages.values()) {
 
     if (!entry || !inverse.has(entry.role)) {
       warnings.add(
-        `${owner.file.path}：role 只能是 child、sibling、lover 或 parent。`
+        `${owner.file.path}：role 只能是 child、parent、sibling、master、disciple 或 lover。`
       );
       continue;
     }
@@ -308,9 +312,9 @@ for (const owner of pages.values()) {
     }
 
     if (entry.rank != null && entry.rank !== "") {
-      if (!["sibling", "child"].includes(entry.role)) {
+      if (!["sibling", "child", "master", "disciple"].includes(entry.role)) {
         warnings.add(
-          `${owner.file.path}：rank 只適用於 sibling 或 child；其他關係不生效。`
+          `${owner.file.path}：rank 只適用於 sibling、child 或 mentorship；其他關係不生效。`
         );
       } else if (normalizeRank(entry.rank) === undefined) {
         warnings.add(
@@ -570,6 +574,50 @@ function sharedRank(path, contexts) {
   return ranks.values().next().value;
 }
 
+// 師徒排行以師父為組，不把不同師父的弟子序位混在一起。
+const mentorshipClaims = new Map();
+function addMentorshipClaim(masterPath, disciplePath, rank) {
+  const normalized = normalizeRank(rank);
+  if (normalized === undefined) return;
+  const key = JSON.stringify([masterPath, disciplePath]);
+  if (!mentorshipClaims.has(key)) mentorshipClaims.set(key, new Set());
+  mentorshipClaims.get(key).add(normalized);
+}
+for (const { owner, target, entry } of edges) {
+  if (entry.role === "master") {
+    addMentorshipClaim(target.page.file.path, owner.file.path, entry.rank);
+  } else if (entry.role === "disciple") {
+    addMentorshipClaim(owner.file.path, target.page.file.path, entry.rank);
+  }
+}
+const mentorshipRanks = new Map();
+for (const [key, claims] of mentorshipClaims) {
+  const [masterPath, disciplePath] = JSON.parse(key);
+  if (claims.size !== 1) {
+    warnings.add(`${masterPath}：同一弟子的 mentorship rank 互相矛盾；暫不使用其排行。`);
+    continue;
+  }
+  const rank = claims.values().next().value;
+  if (!mentorshipRanks.has(masterPath)) mentorshipRanks.set(masterPath, new Map());
+  mentorshipRanks.get(masterPath).set(disciplePath, rank);
+}
+for (const [masterPath, ranks] of mentorshipRanks) {
+  const occupied = new Map();
+  for (const [disciplePath, rank] of ranks) {
+    if (!occupied.has(rank)) occupied.set(rank, []);
+    occupied.get(rank).push(disciplePath);
+  }
+  for (const [rank, disciples] of occupied) {
+    if (disciples.length > 1) {
+      warnings.add(`${masterPath}：同門弟子使用相同 rank ${rank}；暫不使用重複排行。`);
+      for (const disciplePath of disciples) ranks.delete(disciplePath);
+    }
+  }
+}
+function mentorshipRank(masterPath, disciplePath, fallback) {
+  return mentorshipRanks.get(masterPath)?.get(disciplePath) ?? normalizeRank(fallback);
+}
+
 function label(page, role, status, seniority, rank) {
   const gendered = (male, female, neutral) =>
     page.gender === "男" ? male :
@@ -621,6 +669,15 @@ function label(page, role, status, seniority, rank) {
       return gendered("弟弟", "妹妹", "年幼手足");
     }
     return "手足";
+  }
+
+  if (role === "master") return "師父";
+
+  if (role === "disciple") {
+    if (rank === "last") return "關門弟子";
+    if (rank === 1) return "大弟子";
+    if (typeof rank === "number") return `${rankNumeral(rank)}弟子`;
+    return "弟子";
   }
 
   if (role === "lover") return status === "wife"
@@ -695,6 +752,37 @@ function reverseKinLabel(path, source) {
 }
 
 const rows = new Map();
+const learningRows = [];
+
+if (current.learning != null) {
+  if (!dv.isArray(current.learning)) {
+    warnings.add(`${currentPath}：learning 必須是物件清單。`);
+  } else {
+    for (const entry of current.learning) {
+      if (!entry || typeof entry !== "object") {
+        warnings.add(`${currentPath}：learning 包含無效項目。`);
+        continue;
+      }
+      const target = resolve(entry.person, current);
+      if (!target) {
+        warnings.add(`${currentPath}：learning.person 無效、尚未建檔或指向自己。`);
+        continue;
+      }
+      if (!["consulted", "studied"].includes(entry.kind)) {
+        warnings.add(`${currentPath}：learning.kind 只能是 consulted 或 studied。`);
+        continue;
+      }
+      const kind = entry.kind === "consulted" ? "曾請教" :
+        "曾學習";
+      learningRows.push({
+        page: target.page,
+        display: target.display,
+        note: plain(entry.note),
+        kind,
+      });
+    }
+  }
+}
 
 function add(
   page,
@@ -722,7 +810,14 @@ function add(
     ? seniority : undefined;
 
   const relationRank = ["sibling", "child"].includes(role)
-    ? normalizeRank(rank) : undefined;
+    ? normalizeRank(rank)
+    : ["master", "disciple"].includes(role)
+      ? mentorshipRank(
+          role === "master" ? page.file.path : currentPath,
+          role === "master" ? currentPath : page.file.path,
+          rank
+        )
+      : undefined;
   const relationStatus = ["adopted", "sworn", "wife", "concubine", "lover"].includes(status) ? status : undefined;
 
   if ((existing?.priority ?? 0) >= priority) {
@@ -753,7 +848,11 @@ function add(
     seniority: resolvedSeniority,
     rank: resolvedRank,
     status: resolvedStatus,
-    group: role === "lover" ? "romantic" : status === "sworn" ? "friend" : "family",
+    group: role === "lover"
+      ? "romantic"
+      : ["master", "disciple"].includes(role)
+        ? "mentorship"
+        : status === "sworn" ? "friend" : "family",
     subtitle: plain(note) || label(
       page, role, resolvedStatus, resolvedSeniority, resolvedRank
     ),
@@ -792,7 +891,7 @@ for (const { owner, target, entry } of edges) {
       entry.seniority === "older" ? "younger" :
       entry.seniority === "younger" ? "older" :
       undefined,
-      undefined,
+      entry.rank,
       ["adopted", "sworn", "wife", "concubine", "lover"].includes(entry.status)
         ? entry.status : undefined
     );
@@ -882,6 +981,8 @@ const roleOrder = new Map([
   ["parent", 0],
   ["sibling", 1],
   ["child", 2],
+  ["master", 0],
+  ["disciple", 1],
   ["lover", 3],
 ]);
 const seniorityOrder = new Map([
@@ -910,7 +1011,7 @@ for (const [group, heading] of [
           (seniorityOrder.get(first.seniority) ?? 2) -
           (seniorityOrder.get(second.seniority) ?? 2);
         if (seniorityDifference) return seniorityDifference;
-      } else if (first.role !== "child") {
+      } else if (!["child", "disciple"].includes(first.role)) {
         return 0;
       }
 
@@ -962,6 +1063,7 @@ for (const [group, heading] of [
 for (const [group, heading] of [
   ["family", "親屬"],
   ["friend", "結義"],
+  ["mentorship", "師徒"],
   ["romantic", "情感"],
 ]) {
   const members = Array.from(rows.values()).filter(row => row.group === group);
@@ -973,6 +1075,17 @@ for (const [group, heading] of [
     members.map(row => [
       row.page.kithText ? title(row.page) : row.page.file.link,
       row.subtitle,
+    ])
+  );
+}
+
+if (learningRows.length) {
+  dv.header(3, "請教／學習");
+  dv.table(
+    ["人物", "紀錄"],
+    learningRows.map(row => [
+      row.page.kithText ? title(row.page) : row.page.file.link,
+      row.note || row.kind,
     ])
   );
 }
