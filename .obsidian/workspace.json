@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/程水若.md",
+                "file": "程式/卷章目次.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "程水若"
+              "title": "卷章目次"
             }
           }
         ],
@@ -217,10 +217,12 @@
       "obsidian-git:開啟 Git 原始碼控制": false
     }
   },
-  "active": "4cdb858af5413695",
+  "active": "4ccade70444a858a",
   "lastOpenFiles": [
     "卷章/出山.md",
+    "程式/卷章目次.md",
     "範本/卷章.md",
+    "人物/程水若.md",
     "2006-08-03.md",
     "圖片/0112.jpg",
     "圖片/0111.jpg",
@@ -251,8 +253,6 @@
     "法寶/拘木令.md",
     "法術/逆相六合符道.md",
     "人物/飛蘿.md",
-    "人物/程水若.md",
-    "人物/崔采婷.md",
     "法術",
     "設定/目次候選.base",
     "武技",

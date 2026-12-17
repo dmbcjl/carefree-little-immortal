@@ -15,6 +15,10 @@
       "template": "範本/人物.md"
     },
     {
+      "folder": "卷章/目次",
+      "template": "範本/目次.md"
+    },
+    {
       "folder": "卷章",
       "template": "範本/卷章.md"
     },

@@ -1,0 +1,212 @@
+{
+  "main": {
+    "id": "2317f8b3e82d99f0",
+    "type": "split",
+    "children": [
+      {
+        "id": "26c5e655e8962ada",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ee27afd5c9f3dc20",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "奇物/異獸/山魎.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "山魎"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "978b34585ddc466e",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "aa8f73c1296afcfb",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-folder-closed",
+          "title": "檔案瀏覽器"
+        }
+      },
+      {
+        "id": "22c0f43fed2c3eff",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "搜尋"
+        }
+      },
+      {
+        "id": "a05af819c8642ec2",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "標籤"
+        }
+      },
+      {
+        "id": "38ff2515e515b72d",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "所有屬性"
+        }
+      },
+      {
+        "id": "ecc1583c9b9419b4",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-bookmark",
+          "title": "書籤"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "eb7bc0b932d413a0",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "7c51ec8406d460e8",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "奇物/異獸/山魎.md",
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-coming-in",
+          "title": "反向連結"
+        }
+      },
+      {
+        "id": "26d944739ff48ad8",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "file": "奇物/異獸/山魎.md",
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "對外連結"
+        }
+      },
+      {
+        "id": "334fcc8a170c7b79",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "file": "奇物/異獸/山魎.md",
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "大綱"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:開啟快速切換": false,
+      "graph:查看關聯圖": false,
+      "canvas:建立新畫布": false,
+      "daily-notes:開啟今天的每日筆記": false,
+      "templates:插入模板": false,
+      "command-palette:開啟命令面板": false,
+      "bases:建立新的 base": false,
+      "obsidian-git:開啟 Git 原始碼控制": false,
+      "quickadd:QuickAdd": false,
+      "templater-obsidian:Templater": false,
+      "obsidian42-brat:BRAT": false
+    }
+  },
+  "active": "ee27afd5c9f3dc20",
+  "lastOpenFiles": [
+    "人物/程水若.md",
+    "奇物/異獸/山魎.md",
+    "人物/程兆琦.md",
+    "人物/崔小玄.md",
+    "人物/崔采婷.md",
+    "門派/玄教.md",
+    "門派",
+    "法術/水靈術.md",
+    "奇物/礦石/青瑛.md",
+    "奇物/礦石",
+    "奇物/異獸/火魅.md",
+    "奇物/異獸",
+    "奇物",
+    "輿地/山/迷蹤嶺.md",
+    "人物/乙鶴道長.md",
+    "卷章/目次/1.md",
+    "卷章/出山.md",
+    "人物/淵乙.md",
+    "範本/目次.md",
+    "範本/卷章.md",
+    "程式/新增目次.md",
+    "程式/卷章目次.md",
+    "人物/玄玄子.md",
+    "種族/玄狐.md",
+    "種族",
+    "卷章/目次/0.md",
+    "輿地/山/千翠山.md",
+    "輿地/山",
+    "輿地"
+  ]
+}
