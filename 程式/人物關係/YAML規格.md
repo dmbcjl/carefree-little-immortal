@@ -60,14 +60,14 @@ kith:
 
 `spouse.kind` 為 `wife`、`husband`、`concubine`、`consort`、`other`；`status` 為 `current` 或 `former`。`sworn.role` 為 `parent`、`sibling`、`child`。`seniority` 為 `older` 或 `younger`；`rank` 為正整數或 `last`，只用於可排序的手足／子女組。所有類型可用 `note` 和 `reverse_note`；空欄位省略。對 `kin.path`，系統會按支援的路徑與人物性別推導反向稱呼；`reverse_note` 可覆寫推導結果。例如 `[elder_brother, son]` 在原人物頁顯示「姪子」，反向在該姪子頁依性別顯示「叔父」或「姑母」。
 
-### 師徒（mentorship）
+### 師徒（discipleship）
 
-師徒關係使用獨立的 `mentorship`，不要以 `kin` 或 `parent` 代替。建議只在弟子頁記一筆，讓關係視圖自動反向顯示師父頁的弟子：
+師徒關係使用獨立的 `discipleship`，不要以 `kin` 或 `parent` 代替。建議只在弟子頁記一筆，讓關係視圖自動反向顯示師父頁的弟子：
 
 ```yaml
 kith:
   - person: "[[人物/崔采婷]]"
-    relation: mentorship
+    relation: discipleship
     role: master
     rank: 3
 ```
@@ -94,6 +94,6 @@ learning:
 - 明確 YAML 優先於推導；路徑、大類互相矛盾時顯示警告，不能靜默覆蓋。
 - 不重複寫入反向關係或推導關係。
 - `nature` 描述整段親屬路徑，不表示每一段都具有相同性質的證據。
-- `mentorship` 的 `rank` 只在同一位師父的弟子組內排序；同一組不可重複使用相同排行。
+- `discipleship` 的 `rank` 只在同一位師父的弟子組內排序；同一組不可重複使用相同排行。
 
 稱謂整理參照[漢語親屬系統](https://zh.wikipedia.org/wiki/漢語親屬系統)、[中国人亲戚关系图表](https://www.bsu.by/upload/pdf/374703.pdf)與[中国主要亲属关系简表](https://zdic.net/ts/2019/05/15.html)。這些表的地域和書面用語不完全相同，因此規格採可辨識的常用稱謂，遇到排行或地域差異時保留歧義，並支援 `note` 覆寫。百度百科指定頁面目前無法直接讀取；漢典頁面列其為參考來源之一。

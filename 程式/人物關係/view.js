@@ -208,7 +208,7 @@ function normalizeKith(record) {
       entry.status = "wife";
     }
     if (record.nature === "adoptive" && ["parent", "child"].includes(entry.role)) entry.status = "adopted";
-  } else if (record.relation === "mentorship") {
+  } else if (record.relation === "discipleship") {
     entry.role = record.role;
   } else if (record.relation === "sworn") {
     entry.role = record.role;
@@ -314,7 +314,7 @@ for (const owner of pages.values()) {
     if (entry.rank != null && entry.rank !== "") {
       if (!["sibling", "child", "master", "disciple"].includes(entry.role)) {
         warnings.add(
-          `${owner.file.path}：rank 只適用於 sibling、child 或 mentorship；其他關係不生效。`
+          `${owner.file.path}：rank 只適用於 sibling、child 或 discipleship；其他關係不生效。`
         );
       } else if (normalizeRank(entry.rank) === undefined) {
         warnings.add(
@@ -575,33 +575,33 @@ function sharedRank(path, contexts) {
 }
 
 // 師徒排行以師父為組，不把不同師父的弟子序位混在一起。
-const mentorshipClaims = new Map();
-function addMentorshipClaim(masterPath, disciplePath, rank) {
+const discipleshipClaims = new Map();
+function addDiscipleshipClaim(masterPath, disciplePath, rank) {
   const normalized = normalizeRank(rank);
   if (normalized === undefined) return;
   const key = JSON.stringify([masterPath, disciplePath]);
-  if (!mentorshipClaims.has(key)) mentorshipClaims.set(key, new Set());
-  mentorshipClaims.get(key).add(normalized);
+  if (!discipleshipClaims.has(key)) discipleshipClaims.set(key, new Set());
+  discipleshipClaims.get(key).add(normalized);
 }
 for (const { owner, target, entry } of edges) {
   if (entry.role === "master") {
-    addMentorshipClaim(target.page.file.path, owner.file.path, entry.rank);
+    addDiscipleshipClaim(target.page.file.path, owner.file.path, entry.rank);
   } else if (entry.role === "disciple") {
-    addMentorshipClaim(owner.file.path, target.page.file.path, entry.rank);
+    addDiscipleshipClaim(owner.file.path, target.page.file.path, entry.rank);
   }
 }
-const mentorshipRanks = new Map();
-for (const [key, claims] of mentorshipClaims) {
+const discipleshipRanks = new Map();
+for (const [key, claims] of discipleshipClaims) {
   const [masterPath, disciplePath] = JSON.parse(key);
   if (claims.size !== 1) {
-    warnings.add(`${masterPath}：同一弟子的 mentorship rank 互相矛盾；暫不使用其排行。`);
+    warnings.add(`${masterPath}：同一弟子的 discipleship rank 互相矛盾；暫不使用其排行。`);
     continue;
   }
   const rank = claims.values().next().value;
-  if (!mentorshipRanks.has(masterPath)) mentorshipRanks.set(masterPath, new Map());
-  mentorshipRanks.get(masterPath).set(disciplePath, rank);
+  if (!discipleshipRanks.has(masterPath)) discipleshipRanks.set(masterPath, new Map());
+  discipleshipRanks.get(masterPath).set(disciplePath, rank);
 }
-for (const [masterPath, ranks] of mentorshipRanks) {
+for (const [masterPath, ranks] of discipleshipRanks) {
   const occupied = new Map();
   for (const [disciplePath, rank] of ranks) {
     if (!occupied.has(rank)) occupied.set(rank, []);
@@ -614,8 +614,8 @@ for (const [masterPath, ranks] of mentorshipRanks) {
     }
   }
 }
-function mentorshipRank(masterPath, disciplePath, fallback) {
-  return mentorshipRanks.get(masterPath)?.get(disciplePath) ?? normalizeRank(fallback);
+function discipleshipRank(masterPath, disciplePath, fallback) {
+  return discipleshipRanks.get(masterPath)?.get(disciplePath) ?? normalizeRank(fallback);
 }
 
 function label(page, role, status, seniority, rank) {
@@ -812,7 +812,7 @@ function add(
   const relationRank = ["sibling", "child"].includes(role)
     ? normalizeRank(rank)
     : ["master", "disciple"].includes(role)
-      ? mentorshipRank(
+      ? discipleshipRank(
           role === "master" ? page.file.path : currentPath,
           role === "master" ? currentPath : page.file.path,
           rank
@@ -851,7 +851,7 @@ function add(
     group: role === "lover"
       ? "romantic"
       : ["master", "disciple"].includes(role)
-        ? "mentorship"
+        ? "discipleship"
         : status === "sworn" ? "friend" : "family",
     subtitle: plain(note) || label(
       page, role, resolvedStatus, resolvedSeniority, resolvedRank
@@ -1063,7 +1063,7 @@ for (const [group, heading] of [
 for (const [group, heading] of [
   ["family", "親屬"],
   ["friend", "結義"],
-  ["mentorship", "師徒"],
+  ["discipleship", "師徒"],
   ["romantic", "情感"],
 ]) {
   const members = Array.from(rows.values()).filter(row => row.group === group);
