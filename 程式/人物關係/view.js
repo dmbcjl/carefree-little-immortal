@@ -574,8 +574,13 @@ function sharedRank(path, contexts) {
   return ranks.values().next().value;
 }
 
-// 師徒排行以師父為組，不把不同師父的弟子序位混在一起。
+// 師門排行以師父為組，不把不同師父的弟子序位混在一起。
 const discipleshipClaims = new Map();
+const discipleshipGroups = new Map();
+function addDiscipleshipMember(masterPath, disciplePath, page) {
+  if (!discipleshipGroups.has(masterPath)) discipleshipGroups.set(masterPath, new Map());
+  discipleshipGroups.get(masterPath).set(disciplePath, page);
+}
 function addDiscipleshipClaim(masterPath, disciplePath, rank) {
   const normalized = normalizeRank(rank);
   if (normalized === undefined) return;
@@ -585,8 +590,10 @@ function addDiscipleshipClaim(masterPath, disciplePath, rank) {
 }
 for (const { owner, target, entry } of edges) {
   if (entry.role === "master") {
+    addDiscipleshipMember(target.page.file.path, owner.file.path, owner);
     addDiscipleshipClaim(target.page.file.path, owner.file.path, entry.rank);
   } else if (entry.role === "disciple") {
+    addDiscipleshipMember(owner.file.path, target.page.file.path, target.page);
     addDiscipleshipClaim(owner.file.path, target.page.file.path, entry.rank);
   }
 }
@@ -617,8 +624,27 @@ for (const [masterPath, ranks] of discipleshipRanks) {
 function discipleshipRank(masterPath, disciplePath, fallback) {
   return discipleshipRanks.get(masterPath)?.get(disciplePath) ?? normalizeRank(fallback);
 }
+const discipleshipBounds = new Map();
+const compareRank = (first, second) => {
+  if (first === second) return 0;
+  if (first === "last") return 1;
+  if (second === "last") return -1;
+  return first - second;
+};
+for (const [masterPath, members] of discipleshipGroups) {
+  const ranks = Array.from(members.keys())
+    .map(disciplePath => discipleshipRanks.get(masterPath)?.get(disciplePath))
+    .filter(rank => rank !== undefined)
+    .sort(compareRank);
+  if (ranks.length) {
+    discipleshipBounds.set(masterPath, {
+      first: ranks[0],
+      last: ranks[ranks.length - 1],
+    });
+  }
+}
 
-function label(page, role, status, seniority, rank) {
+function label(page, role, status, seniority, rank, discipleshipGroup, currentDiscipleshipRank) {
   const gendered = (male, female, neutral) =>
     page.gender === "男" ? male :
     page.gender === "女" ? female :
@@ -674,10 +700,35 @@ function label(page, role, status, seniority, rank) {
   if (role === "master") return "師父";
 
   if (role === "disciple") {
-    if (rank === "last") return "關門弟子";
-    if (rank === 1) return "大弟子";
-    if (typeof rank === "number") return `${rankNumeral(rank)}弟子`;
-    return "弟子";
+    const bounds = discipleshipBounds.get(discipleshipGroup);
+    const hasMultipleRanks = bounds && bounds.first !== bounds.last;
+    const absoluteLabel = () => {
+      if (rank === "last" || (hasMultipleRanks && bounds.last === rank)) return "小弟子";
+      if (rank === 1 || (hasMultipleRanks && bounds.first === rank)) return "大弟子";
+      if (typeof rank === "number") return `${rankNumeral(rank)}弟子`;
+      return "師門弟子";
+    };
+
+    // 弟子頁以當前人物的 rank 判斷對方是師兄姊還是師弟妹；師父頁則使用絕對排行。
+    if (currentDiscipleshipRank === undefined || rank === undefined) return absoluteLabel();
+    const relation = compareRank(rank, currentDiscipleshipRank);
+    if (relation < 0) {
+      if (rank === 1 || (hasMultipleRanks && bounds?.first === rank)) {
+        return gendered("大師兄", "大師姊", "大師兄／大師姊");
+      }
+      return typeof rank === "number"
+        ? `${rankNumeral(rank)}${gendered("師兄", "師姊", "師兄／師姊")}`
+        : gendered("師兄", "師姊", "師兄／師姊");
+    }
+    if (relation > 0) {
+      if (rank === "last" || (hasMultipleRanks && bounds?.last === rank)) {
+        return gendered("小師弟", "小師妹", "小師弟／小師妹");
+      }
+      return typeof rank === "number"
+        ? `${rankNumeral(rank)}${gendered("師弟", "師妹", "師弟／師妹")}`
+        : gendered("師弟", "師妹", "師弟／師妹");
+    }
+    return "同門弟子";
   }
 
   if (role === "lover") return status === "wife"
@@ -793,7 +844,8 @@ function add(
   priority,
   seniority,
   rank,
-  status
+  status,
+  discipleshipGroup
 ) {
   if (page.file.path === currentPath) return;
 
@@ -809,11 +861,17 @@ function add(
     (seniority === "older" || seniority === "younger")
     ? seniority : undefined;
 
+  const groupPath = ["master", "disciple"].includes(role)
+    ? discipleshipGroup ?? (role === "master" ? page.file.path : currentPath)
+    : undefined;
+  const currentDiscipleshipRank = role === "disciple" && groupPath
+    ? discipleshipRanks.get(groupPath)?.get(currentPath)
+    : undefined;
   const relationRank = ["sibling", "child"].includes(role)
     ? normalizeRank(rank)
     : ["master", "disciple"].includes(role)
       ? discipleshipRank(
-          role === "master" ? page.file.path : currentPath,
+          groupPath,
           role === "master" ? currentPath : page.file.path,
           rank
         )
@@ -830,7 +888,8 @@ function add(
       existing.status ??= relationStatus;
       existing.subtitle = existing.note || label(
         existing.page, role, existing.status, existing.seniority, existing.rank,
-        existing.status
+        existing.discipleshipGroup,
+        existing.currentDiscipleshipRank
       );
     }
     return;
@@ -848,13 +907,21 @@ function add(
     seniority: resolvedSeniority,
     rank: resolvedRank,
     status: resolvedStatus,
+    discipleshipGroup: groupPath,
+    currentDiscipleshipRank,
     group: role === "lover"
       ? "romantic"
       : ["master", "disciple"].includes(role)
         ? "discipleship"
         : status === "sworn" ? "friend" : "family",
     subtitle: plain(note) || label(
-      page, role, resolvedStatus, resolvedSeniority, resolvedRank
+      page,
+      role,
+      resolvedStatus,
+      resolvedSeniority,
+      resolvedRank,
+      groupPath,
+      currentDiscipleshipRank
     ),
     display: plain(display),
   });
@@ -894,6 +961,34 @@ for (const { owner, target, entry } of edges) {
       entry.rank,
       ["adopted", "sworn", "wife", "concubine", "lover"].includes(entry.status)
         ? entry.status : undefined
+    );
+  }
+}
+
+// 師門頁面列出同一位師父的正式弟子；弟子頁面也列出師父與同門。
+for (const [masterPath, members] of discipleshipGroups) {
+  const currentIsMaster = masterPath === currentPath;
+  const currentIsDisciple = members.has(currentPath);
+  if (!currentIsMaster && !currentIsDisciple) continue;
+
+  const masterPage = pages.get(masterPath) || familyPages.get(masterPath);
+  if (currentIsDisciple && masterPage) {
+    add(masterPage, "master", "", "", false, 1, undefined, undefined, undefined, masterPath);
+  }
+
+  for (const [disciplePath, disciplePage] of members) {
+    if (disciplePath === currentPath) continue;
+    add(
+      disciplePage,
+      "disciple",
+      "",
+      "",
+      false,
+      1,
+      undefined,
+      discipleshipRank(masterPath, disciplePath),
+      undefined,
+      masterPath
     );
   }
 }
@@ -989,6 +1084,31 @@ const seniorityOrder = new Map([
   ["older", 0],
   ["younger", 1],
 ]);
+const zhuyinCollator = new Intl.Collator("zh-TW-u-co-zhuyin", {
+  usage: "sort",
+  sensitivity: "base",
+});
+const personSortName = row => row.display || title(row.page);
+const compareDiscipleshipRows = (first, second) => {
+  const roleDifference =
+    (roleOrder.get(first.role) ?? 2) - (roleOrder.get(second.role) ?? 2);
+  if (roleDifference) return roleDifference;
+
+  const rankGroup = rank => typeof rank === "number" ? 0 :
+    rank === "last" ? 1 : 2;
+  const rankDifference = rankGroup(first.rank) - rankGroup(second.rank);
+  if (rankDifference) return rankDifference;
+  if (typeof first.rank === "number" && typeof second.rank === "number") {
+    const numericDifference = first.rank - second.rank;
+    if (numericDifference) return numericDifference;
+  }
+  return zhuyinCollator.compare(
+    personSortName(first),
+    personSortName(second)
+  );
+};
+const sortRows = (group, members) =>
+  group === "discipleship" ? members.sort(compareDiscipleshipRows) : members;
 
 for (const [group, heading] of [
   ["family", "親屬"],
@@ -998,6 +1118,10 @@ for (const [group, heading] of [
   let members = Array.from(rows.values())
     .filter(row => row.group === group)
     .sort((first, second) => {
+      if (group === "discipleship") {
+        return compareDiscipleshipRows(first, second);
+      }
+
       const roleDifference =
         roleOrder.get(first.role) - roleOrder.get(second.role);
 
@@ -1063,10 +1187,13 @@ for (const [group, heading] of [
 for (const [group, heading] of [
   ["family", "親屬"],
   ["friend", "結義"],
-  ["discipleship", "師徒"],
+  ["discipleship", "師門"],
   ["romantic", "情感"],
 ]) {
-  const members = Array.from(rows.values()).filter(row => row.group === group);
+  const members = sortRows(
+    group,
+    Array.from(rows.values()).filter(row => row.group === group)
+  );
   if (!members.length) continue;
 
   dv.header(3, heading);

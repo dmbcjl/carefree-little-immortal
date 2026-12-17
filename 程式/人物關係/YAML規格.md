@@ -60,7 +60,7 @@ kith:
 
 `spouse.kind` 為 `wife`、`husband`、`concubine`、`consort`、`other`；`status` 為 `current` 或 `former`。`sworn.role` 為 `parent`、`sibling`、`child`。`seniority` 為 `older` 或 `younger`；`rank` 為正整數或 `last`，只用於可排序的手足／子女組。所有類型可用 `note` 和 `reverse_note`；空欄位省略。對 `kin.path`，系統會按支援的路徑與人物性別推導反向稱呼；`reverse_note` 可覆寫推導結果。例如 `[elder_brother, son]` 在原人物頁顯示「姪子」，反向在該姪子頁依性別顯示「叔父」或「姑母」。
 
-### 師徒（discipleship）
+### 師門（discipleship）
 
 師徒關係使用獨立的 `discipleship`，不要以 `kin` 或 `parent` 代替。建議只在弟子頁記一筆，讓關係視圖自動反向顯示師父頁的弟子：
 
@@ -72,7 +72,7 @@ kith:
     rank: 3
 ```
 
-`role: master` 表示目前人物是弟子、對方是師父；`role: disciple` 可在需要明確從師父頁記錄時使用。`rank` 只表示該師父門下的弟子序位：`1` 為大弟子、`2` 為二徒、`3` 為三徒，`last` 為末徒／關門弟子；未確認排行時省略。不要把「玄教三代弟子排行第七」直接填成某位師父的 `rank: 7`，除非原文同時確認兩者是同一排序組。
+`role: master` 表示目前人物是弟子、對方是師父；`role: disciple` 可在需要明確從師父頁記錄時使用。師門顯示固定先列師父，再列有 `rank` 的弟子，最後列無 `rank` 的弟子；同一排序層內使用注音排序。弟子頁以當前人物的 rank 作參照，較小 rank 的同門顯示「師兄／師姊」，較大 rank 的同門顯示「師弟／師妹」，同組最前／最末再分別顯示「大師兄／大師姊」與「小師弟／小師妹」。師父頁沒有當前弟子 rank，則使用「大弟子、二弟子、三弟子、小弟子」等絕對排行。未確認排行時顯示一般師門弟子。不要把「玄教三代弟子排行第七」直接填成某位師父的 `rank: 7`，除非原文同時確認兩者是同一排序組。
 
 ### 單向請教／學習（learning）
 
