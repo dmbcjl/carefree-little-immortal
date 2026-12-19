@@ -1,11 +1,11 @@
 {
-  "processAllNotesOnStartup": false,
-  "createMissingProperties": false,
+  "processAllNotesOnStartup": true,
+  "createMissingProperties": true,
   "unlistedProperties": "keep",
   "templates": [
     {
       "folder": "人物",
-      "properties": "title,aliases,gender,affiliation,debut,kith,fileClass"
+      "properties": "title,aliases,gender,affiliation, learning,debut,kith,fileClass"
     },
     {
       "folder": "卷章",

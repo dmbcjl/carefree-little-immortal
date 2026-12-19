@@ -39,6 +39,10 @@
       "template": "範本/法術.md"
     },
     {
+      "folder": "門派",
+      "template": "範本/門派.md"
+    },
+    {
       "folder": "/",
       "template": "範本/預設.md"
     }
