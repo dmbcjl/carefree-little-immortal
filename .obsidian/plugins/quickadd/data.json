@@ -168,6 +168,26 @@
               }
             ]
           }
+        },
+        {
+          "id": "085c37ec-f3ca-4ac4-814a-82520a5e2b4a",
+          "name": "增添容顏",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "增添容顏",
+            "id": "a1d94456-9836-48f6-9872-da3afdf49649",
+            "commands": [
+              {
+                "name": "程式/增添容顏.md",
+                "type": "UserScript",
+                "id": "43309558-7b23-4bb9-a2d2-757b284588dd",
+                "path": "程式/增添容顏.md",
+                "settings": {}
+              }
+            ]
+          }
         }
       ],
       "collapsed": false
