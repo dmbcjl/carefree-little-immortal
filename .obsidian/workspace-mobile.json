@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "卷章/孤島春色.md",
+                "file": "人物/雙首虎.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "孤島春色"
+              "title": "雙首虎"
             }
           }
         ]
@@ -117,13 +117,13 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "卷章/孤島春色.md",
+            "file": "人物/程水若.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
             "showSearch": false,
             "searchQuery": "",
-            "backlinkCollapsed": true,
+            "backlinkCollapsed": false,
             "unlinkedCollapsed": true
           },
           "icon": "links-coming-in",
@@ -180,12 +180,26 @@
   },
   "active": "ee27afd5c9f3dc20",
   "lastOpenFiles": [
-    "兵器/鞭/八爪炎龍鞭.md",
-    "卷章/孤島春色.md",
+    "範本/人物.md",
+    "人物/雙首虎.md",
+    "輿地/水/大澤.md",
+    "輿地/城/玉京.md",
+    "人物/李夢棠.md",
+    "輿地/水",
+    "兵器/弓/木母弓.md",
+    "人物/程水若.md",
+    "武技/點金訣.md",
+    "法寶/冰麒麟.md",
+    "法術/冰漩術.md",
+    "人物/雪涵.md",
+    "人物/崔采婷.md",
+    "武技/弄潮之舞.md",
+    "法術/木華術.md",
     "奇物/其他/地獄之焰.md",
+    "卷章/孤島春色.md",
+    "兵器/鞭/八爪炎龍鞭.md",
     "人物/飛蘿.md",
     "建築/大澤古兵營.md",
-    "輿地/城/玉京.md",
     "卷章/目次/10.md",
     "範本/輿地.md",
     "輿地/城/望澤.md",
@@ -193,20 +207,7 @@
     "軍隊/虎頭軍.md",
     "門派/天師宗.md",
     "門派/鐵血盟.md",
-    "人物/焚虛散人.md",
-    "人物/方少麟.md",
-    "奇物/符籙/伏兵符.md",
-    "人物/摘星子.md",
-    "人物/方柏鈞.md",
-    "人物/方尚紹.md",
-    "人物/程水若.md",
-    "卷章/目次/9.md",
-    "門派/根本教.md",
     "軍隊",
-    "陣法/聚怨拘靈陣.md",
-    "範本/門派.md",
-    "門派/玄教.md",
-    "輿地/洲/聚窟洲.md",
     "店鋪",
     "奇物/丹藥",
     "輿地/村",
@@ -214,7 +215,6 @@
     "兵器/盾",
     "兵器/鞭",
     "陣法",
-    "建築",
-    "輿地/城"
+    "建築"
   ]
 }
