@@ -188,6 +188,26 @@
               }
             ]
           }
+        },
+        {
+          "id": "4047334e-2cb1-4029-acb2-d76a3c037319",
+          "name": "增添群英",
+          "type": "Macro",
+          "command": false,
+          "runOnStartup": false,
+          "macro": {
+            "name": "增添群英",
+            "id": "cbcce4d1-9387-4a2b-8250-7a2d67f0654c",
+            "commands": [
+              {
+                "name": "程式/增添群英.md",
+                "type": "UserScript",
+                "id": "96a75282-d101-466c-abff-962d94b80e77",
+                "path": "程式/增添群英.md",
+                "settings": {}
+              }
+            ]
+          }
         }
       ],
       "collapsed": false
