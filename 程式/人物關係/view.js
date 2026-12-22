@@ -819,17 +819,10 @@ if (current.learning != null) {
         warnings.add(`${currentPath}：learning.person 無效、尚未建檔或指向自己。`);
         continue;
       }
-      if (!["consulted", "studied"].includes(entry.kind)) {
-        warnings.add(`${currentPath}：learning.kind 只能是 consulted 或 studied。`);
-        continue;
-      }
-      const kind = entry.kind === "consulted" ? "曾請教" :
-        "曾學習";
       learningRows.push({
         page: target.page,
         display: target.display,
         note: plain(entry.note),
-        kind,
       });
     }
   }
@@ -1207,12 +1200,12 @@ for (const [group, heading] of [
 }
 
 if (learningRows.length) {
-  dv.header(3, "請教／學習");
+  dv.header(3, "請益");
   dv.table(
     ["人物", "紀錄"],
     learningRows.map(row => [
       row.page.kithText ? title(row.page) : row.page.file.link,
-      row.note || row.kind,
+      row.note || "曾請益",
     ])
   );
 }
