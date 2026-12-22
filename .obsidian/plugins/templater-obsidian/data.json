@@ -43,6 +43,10 @@
       "template": "範本/門派.md"
     },
     {
+      "folder": "組織",
+      "template": "範本/組織.md"
+    },
+    {
       "folder": "/",
       "template": "範本/預設.md"
     }
