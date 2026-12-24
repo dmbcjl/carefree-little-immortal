@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/崔小玄.md",
+                "file": "卷章/骷髏魔軍.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "崔小玄"
+              "title": "骷髏魔軍"
             }
           }
         ],
@@ -220,8 +220,8 @@
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "程式/人物關係/YAML規格.md",
     "人物/崔小玄.md",
+    "程式/人物關係/YAML規格.md",
     "人物/淵乙.md",
     "人物/飛蘿.md",
     "範本/人物.md",
