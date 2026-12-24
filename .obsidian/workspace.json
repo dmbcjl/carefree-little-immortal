@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "卷章/骷髏魔軍.md",
+                "file": "法寶/七絕覆.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "骷髏魔軍"
+              "title": "七絕覆"
             }
           }
         ],
@@ -70,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "file:崔",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -94,7 +94,8 @@
               "title": "書籤"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -220,6 +221,11 @@
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
+    "人物/七絕魔君.md",
+    "法寶/七絕覆.md",
+    "人物/崔小玄.md",
+    "人物/覓鼎子.md",
+    "卷章/骷髏魔軍.md",
     "卷章/目次/30.md",
     "卷章/目次/29.md",
     "卷章/目次/28.md",
@@ -229,23 +235,18 @@
     "卷章/目次/24.md",
     "卷章/目次/23.md",
     "卷章/目次/22.md",
-    "人物/崔小玄.md",
-    "卷章/骷髏魔軍.md",
     "程式/人物關係/YAML規格.md",
     "人物/淵乙.md",
     "人物/飛蘿.md",
     "範本/人物.md",
     "群英/四大魔君.md",
     "程式/增添群英.md",
-    "人物/七邪魔君.md",
     "人物/程水若.md",
     "卷章/孤島春色.md",
     "卷章/出山.md",
     "組織/天道閣.md",
     "組織/天庭.md",
     "組織/七絕界.md",
-    "範本/組織.md",
-    "程式/組織人物.md",
     "圖片/022.jpg",
     "圖片/021.jpg",
     "圖片/020.jpg",
