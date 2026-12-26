@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "卷章/骷髏魔軍.md",
+                "file": "人物/程兆琦.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "骷髏魔軍"
+              "title": "程兆琦"
             }
           }
         ],
@@ -70,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:崔",
+                "query": "file:程",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -94,7 +94,8 @@
               "title": "書籤"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -218,10 +219,10 @@
       "vscode-editor:新建程式碼檔案": false
     }
   },
-  "active": "4cdb858af5413695",
+  "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "人物/崔采婷.md",
     "卷章/骷髏魔軍.md",
+    "人物/崔采婷.md",
     "圖片/032.jpg",
     "圖片/031.jpg",
     "圖片/030.jpg",

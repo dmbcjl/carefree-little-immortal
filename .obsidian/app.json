@@ -23,5 +23,13 @@
     "editor:indent-list",
     "editor:unindent-list",
     "editor:configure-toolbar"
-  ]
+  ],
+  "mobileNavbarCommands": [
+    "app:show-tab-switcher",
+    "switcher:open",
+    "quickadd:runQuickAdd",
+    "app:go-back",
+    "app:go-forward"
+  ],
+  "mobileNativeInterface": true
 }

@@ -1,6 +1,6 @@
 {
   "data": {
-    "lastUpdated": "2026-12-23T20:58:42.547Z",
+    "lastUpdated": "2026-12-25T21:00:07.280Z",
     "repos": {
       "voxrs/obsidian-translations": {
         "authorName": "voxrs",
@@ -449,14 +449,14 @@
         "topics": [],
         "isArchived": false,
         "isFork": false,
-        "repoSize": 4553,
+        "repoSize": 4730,
         "stars": 1,
         "forks": 1,
         "watchers": 1,
         "openIssuesCount": 0,
         "repoCreatedAt": "2026-05-25T02:40:02Z",
         "repoUpdatedAt": "2026-11-11T00:35:07Z",
-        "lastPushedAt": "2026-12-23T17:14:18Z",
+        "lastPushedAt": "2026-12-25T16:43:35Z",
         "recentCommits30d": 69,
         "totalContributors": 1,
         "activityScore": 0.846,
@@ -465,7 +465,7 @@
         "languages": [
           "zh-tw"
         ],
-        "lastManifestUpdate": "2026-12-23T17:14:14.697Z"
+        "lastManifestUpdate": "2026-12-25T16:43:34.247Z"
       },
       "Siyin22/obsidian-i18n-resources": {
         "authorName": "Siyin22",
@@ -1066,7 +1066,7 @@
             "zh-tw"
           ],
           "activityScore": 0.846,
-          "lastActiveAt": "2026-12-23T17:14:18Z"
+          "lastActiveAt": "2026-12-25T16:43:35Z"
         },
         {
           "name": "daoziy",
@@ -1199,5 +1199,5 @@
       }
     }
   },
-  "fetchedAt": 1798089978001
+  "fetchedAt": 1798291587158
 }
