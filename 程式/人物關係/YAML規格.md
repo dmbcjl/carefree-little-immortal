@@ -47,9 +47,8 @@ kith:
 ```yaml
 kith:
   - person: "[[人物/配偶]]"
-    relation: spouse
-    kind: wife
-    status: current
+    relation: lover
+    status: wife
   - person: "[[人物/情人]]"
     relation: lover
   - person: "[[人物/義兄]]"
@@ -58,7 +57,7 @@ kith:
     seniority: older
 ```
 
-`spouse.kind` 為 `wife`、`husband`、`concubine`、`consort`、`other`；`status` 為 `current` 或 `former`。`sworn.role` 為 `parent`、`sibling`、`child`。`seniority` 為 `older` 或 `younger`；`rank` 為正整數或 `last`，只用於可排序的手足／子女組。所有類型可用 `note` 和 `reverse_note`；空欄位省略。對 `kin.path`，系統會按支援的路徑與人物性別推導反向稱呼；`reverse_note` 可覆寫推導結果。例如 `[elder_brother, son]` 在原人物頁顯示「姪子」，反向在該姪子頁依性別顯示「叔父」或「姑母」。
+`lover.status` 可為 `wife`（妻子／丈夫）、`concubine`（小妾／相公）或 `lover`（情人）。舊資料中的 `spouse.kind`（`wife`、`husband`、`concubine`、`consort`、`other`）與 `status`（`current` 或 `former`）仍可讀取。`sworn.role` 為 `parent`、`sibling`、`child`。`seniority` 為 `older` 或 `younger`；`rank` 為正整數或 `last`，只用於可排序的手足／子女組。所有類型可用 `note` 和 `reverse_note`；空欄位省略。對 `kin.path`，系統會按支援的路徑與人物性別推導反向稱呼；`reverse_note` 可覆寫推導結果。例如 `[elder_brother, son]` 在原人物頁顯示「姪子」，反向在該姪子頁依性別顯示「叔父」或「姑母」。
 
 ### 師門（discipleship）
 
