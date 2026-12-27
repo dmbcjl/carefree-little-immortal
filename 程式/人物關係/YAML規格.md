@@ -36,7 +36,7 @@ kith:
     path: [wife]
 ```
 
-常見姻親路徑會顯示書面稱謂：`[father, elder_brother, wife]` 為伯母、`[father, younger_brother, wife]` 為嬸母、`[mother, elder_brother, wife]`／`[mother, younger_brother, wife]` 為舅母、`[mother, elder_sister, husband]`／`[mother, younger_sister, husband]` 為姨丈；`[elder_sister, husband]` 為姐夫、`[younger_sister, husband]` 為妹夫、`[daughter, husband]` 為女婿。配偶及姻親稱謂依對方 `gender` 選擇；未知性別時使用中性稱呼。`歿: true` 時稱謂可加「已故」標記。
+常見姻親路徑會顯示書面稱謂：`[father, elder_brother, wife]` 為伯母、`[father, younger_brother, wife]` 為嬸母、`[mother, elder_brother, wife]`／`[mother, younger_brother, wife]` 為舅母、`[mother, elder_sister, husband]`／`[mother, younger_sister, husband]` 為姨丈；`[elder_sister, husband]` 為姐夫、`[younger_sister, husband]` 為妹夫、`[daughter, husband]` 為女婿。配偶及姻親稱謂依對方 `gender` 選擇；未知性別時使用中性稱呼。對方人物頁的 `deceased: true` 會在關係表稱謂後加「（已故）」。未填 `deceased` 時相容舊欄位 `歿`；明填 `false` 優先。
 
 配偶家系也可繼續接路徑，例如 `[husband, father]`、`[husband, mother]` 為公公、婆婆；`[wife, father]`、`[wife, mother]` 為岳父、岳母。長幼不能從既有段落確認時（例如大伯／小叔、大舅子／小舅子），輸出會列出可能稱謂，不猜排行。稱謂表採常見書面用法；各地口語異稱、對外敬稱與自稱不自動生成，請用 `note` 明確記錄。
 
@@ -58,6 +58,8 @@ kith:
 ```
 
 `lover.status` 可為 `wife`（妻子／丈夫）、`concubine`（小妾／相公）或 `lover`（情人）。舊資料中的 `spouse.kind`（`wife`、`husband`、`concubine`、`consort`、`other`）與 `status`（`current` 或 `former`）仍可讀取。`sworn.role` 為 `parent`、`sibling`、`child`。`seniority` 為 `older` 或 `younger`；`rank` 為正整數或 `last`，只用於可排序的手足／子女組。所有類型可用 `note` 和 `reverse_note`；空欄位省略。對 `kin.path`，系統會按支援的路徑與人物性別推導反向稱呼；`reverse_note` 可覆寫推導結果。例如 `[elder_brother, son]` 在原人物頁顯示「姪子」，反向在該姪子頁依性別顯示「叔父」或「姑母」。
+
+舊版 `spouse.kind` 的 `wife`、`husband` 按 `lover.status: wife` 讀取，`concubine` 按妾室讀取。`consort` 暫按妾室、`other` 或未能判別的值按「配偶」顯示，並提示相容處理。`status: former` 在雙方各自顯示前任稱謂。手填 `note`、`reverse_note` 分別優先於正向、反向稱謂；視圖不會改寫舊資料。
 
 ### 師門（discipleship）
 
@@ -89,7 +91,9 @@ learning:
 
 - `path` 只描述關係；未建檔的中間節點不會成為人物節點。
 - 只有從既有明確關係連通的圖路徑才能推導親屬，不以稱謂文字反推事實。
-- 明確 YAML 優先於推導；路徑、大類互相矛盾時顯示警告，不能靜默覆蓋。
+- 明確 YAML 優先於推導。缺少必要欄位、同時填入 `path` 和 `kinship`、路徑不是非空陣列或使用不支援的親屬詞時，會標明來源頁和記錄序號，整筆不參與正反向推導。
+- 未收錄反向稱謂的複合路徑會顯示「親屬」及原路徑提示；可填 `reverse_note` 指定稱謂。只填大類時，祖孫、叔姪、姻親長幼等按方向互換。堂親與姨表分支不變，姑表和舅表互換。
+- 同一人物若同屬多個師門，各師門獨立列出並計算排行。表格有多個師門時才加「師父」欄。
 - 不重複寫入反向關係或推導關係。
 - `nature` 描述整段親屬路徑，不表示每一段都具有相同性質的證據。
 - `discipleship` 的 `rank` 只在同一位師父的弟子組內排序；同一組不可重複使用相同排行。

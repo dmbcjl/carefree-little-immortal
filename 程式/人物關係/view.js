@@ -9,9 +9,6 @@ const plain = value =>
     ? value.replace(/\s+/g, " ").trim()
     : "";
 
-const escape = value =>
-  plain(value).replace(/[\\`*_[\]<>|!$~]/g, "\\$&");
-
 const title = page =>
   plain(page.title) || page.file.name;
 
@@ -113,13 +110,53 @@ function resolve(reference, owner) {
     : null;
 }
 
-function normalizeKith(record) {
-  if (!record || typeof record !== "object") return record;
-  if (!record.relation) return record;
+const direct = {
+  father: "parent", mother: "parent", son: "child", daughter: "child",
+  elder_brother: "sibling", younger_brother: "sibling", elder_sister: "sibling", younger_sister: "sibling",
+  brother: "sibling", sister: "sibling", husband: "lover", wife: "lover",
+};
+const inverseKinship = {
+  parent: "child", child: "parent", sibling: "sibling",
+  grandparent: "grandchild", grandchild: "grandparent",
+  uncle_aunt: "nephew_niece", nephew_niece: "uncle_aunt", cousin: "cousin",
+  parent_in_law: "child_in_law", child_in_law: "parent_in_law",
+  sibling_in_law: "sibling_in_law", other_in_law: "other_in_law", other: "other",
+};
+
+function validKith(record, location) {
+  const errors = [];
+  if (!plain(record?.person) && !plain(record?.person?.path)) errors.push("缺少有效的 person");
+  if (!["kin", "sworn", "discipleship", "spouse", "lover"].includes(record?.relation)) {
+    errors.push("缺少或不支援的 relation");
+  } else if (record.relation === "discipleship" && !["master", "disciple"].includes(record.role)) {
+    errors.push("discipleship.role 必須是 master 或 disciple");
+  } else if (record.relation === "sworn" && !["parent", "child", "sibling"].includes(record.role)) {
+    errors.push("sworn.role 必須是 parent、child 或 sibling");
+  }
+  const hasPath = record?.path !== undefined;
+  const hasKind = record?.kinship !== undefined;
+  if ((hasPath || hasKind) && record.relation !== "kin") errors.push("只有 kin 可使用 path 或 kinship");
+  if (hasPath && hasKind) errors.push("path 與 kinship 不可同時填寫");
+  if (hasPath && (!dv.isArray(record.path) || !record.path.length ||
+    Array.from(record.path).some(part => typeof part !== "string" || !Object.hasOwn(direct, part)))) {
+    errors.push("path 必須是非空的親屬詞陣列，且只能使用支援的親屬詞");
+  }
+  if (hasKind && (typeof record.kinship !== "string" || !Object.hasOwn(inverseKinship, record.kinship))) {
+    errors.push("不支援的 kinship");
+  }
+  if (hasKind && record.branch != null &&
+    !["paternal_uncle", "paternal_aunt", "maternal_uncle", "maternal_aunt", "unknown"].includes(record.branch)) {
+    errors.push("不支援的 branch");
+  }
+  if (errors.length) warnings.add(`${location}：${errors.join("；")}。`);
+  return !errors.length;
+}
+
+function normalizeKith(record, owner, target, location) {
   const entry = { ...record };
   if (record.relation === "kin") {
-    const path = Array.isArray(record.path) ? record.path : [];
-    const direct = { father: "parent", mother: "parent", son: "child", daughter: "child", elder_brother: "sibling", younger_brother: "sibling", elder_sister: "sibling", younger_sister: "sibling", brother: "sibling", sister: "sibling", husband: "lover", wife: "lover" };
+    const path = Array.from(record.path ?? []);
+    if (path.length) entry.path = path;
     if (path.length === 1) entry.role = direct[path[0]];
     else if (path.length > 1) {
       entry.role = "relative";
@@ -135,6 +172,10 @@ function normalizeKith(record) {
         "father/sister/son": "姑表兄弟", "father/sister/daughter": "姑表姊妹",
         "mother/brother/son": "舅表兄弟", "mother/brother/daughter": "舅表姊妹",
         "mother/sister/son": "姨表兄弟", "mother/sister/daughter": "姨表姊妹",
+        "father/elder_brother/wife": "伯母", "father/younger_brother/wife": "嬸母",
+        "father/elder_sister/husband": "姑丈", "father/younger_sister/husband": "姑丈",
+        "mother/elder_brother/wife": "舅母", "mother/younger_brother/wife": "舅母",
+        "mother/elder_sister/husband": "姨丈", "mother/younger_sister/husband": "姨丈",
         "father/brother/wife": "伯母／嬸母", "father/sister/husband": "姑丈",
         "mother/brother/wife": "舅母", "mother/sister/husband": "姨丈",
         "elder_brother/wife": "兄嫂", "younger_brother/wife": "弟媳",
@@ -200,10 +241,13 @@ function normalizeKith(record) {
         "daughter/son/son": "外曾孫", "daughter/son/daughter": "外曾孫女",
         "daughter/daughter/son": "外曾孫", "daughter/daughter/daughter": "外曾孫女",
       };
-      entry.note = entry.note || labels[key] || "其他親屬";
-    } else if (record.kinship) {
-      entry.role = ({ parent: "parent", child: "child", sibling: "sibling" })[record.kinship] || "relative";
-    } else entry.role = "relative";
+      entry.note = plain(entry.note) || labels[key] || "其他親屬";
+    } else if (["parent", "child", "sibling"].includes(record.kinship)) {
+      entry.role = record.kinship;
+    } else {
+      entry.role = "relative";
+      entry.note = plain(entry.note) || kinshipLabel(record.kinship, record.branch, target.gender);
+    }
     if (path.length === 1 && ["husband", "wife"].includes(path[0])) {
       entry.status = "wife";
     }
@@ -215,8 +259,20 @@ function normalizeKith(record) {
     entry.status = "sworn";
   } else if (record.relation === "spouse") {
     entry.role = "lover";
-    entry.status = record.kind === "husband" ? "wife" : record.kind;
-    if (record.status === "former") entry.note = entry.note || `前${record.kind === "concubine" ? "妾室" : record.kind === "husband" ? "夫" : "妻"}`;
+    entry.former = record.status === "former";
+    const generic = !["wife", "husband", "concubine", "consort"].includes(record.kind);
+    entry.status = ["concubine", "consort"].includes(record.kind) ? "concubine" : "wife";
+    if (generic || record.kind === "consort") {
+      warnings.add(`${location}：舊版 spouse.kind ${plain(record.kind) || "未指定"}，按${generic ? "配偶" : "妾室"}顯示。`);
+    }
+    const spouseLabel = page => {
+      if (generic) return record.status === "former" ? "前配偶" : "配偶";
+      if (record.status !== "former") return "";
+      if (entry.status === "concubine") return page.gender === "男" ? "前相公" : "前妾室";
+      return page.gender === "男" ? "前夫" : page.gender === "女" ? "前妻" : "前配偶";
+    };
+    entry.note = plain(record.note) || spouseLabel(target);
+    entry.reverse_note = plain(record.reverse_note) || spouseLabel(owner);
   } else if (record.relation === "lover") {
     entry.role = "lover";
     if (record.status === "former") entry.note = entry.note || "前情人";
@@ -227,22 +283,19 @@ function normalizeKith(record) {
 function kinshipLabel(kind, branch, gender) {
   const male = gender === "男";
   const female = gender === "女";
-  const knownGender = male || female;
+  const cousinBranch = {
+    paternal_uncle: "堂", paternal_aunt: "姑表", maternal_uncle: "舅表", maternal_aunt: "姨表",
+  };
   const labels = {
     grandparent: female ? "祖母／外祖母" : male ? "祖父／外祖父" : "祖父母／外祖父母",
     grandchild: female ? "孫女／外孫女" : male ? "孫子／外孫" : "孫子女／外孫子女",
     uncle_aunt: ({
-      paternal_uncle: female ? "伯母／嬸母" : "伯父／叔父",
-      paternal_aunt: female ? "姑母" : "姑丈",
-      maternal_uncle: female ? "舅母" : "舅父",
-      maternal_aunt: female ? "姨母" : "姨丈",
-    })[branch] || (knownGender ? "伯叔姑舅姨" : "伯叔姑舅姨及其配偶"),
-    cousin: ({
-      paternal_uncle: female ? "堂姊妹" : "堂兄弟",
-      paternal_aunt: female ? "姑表姊妹" : "姑表兄弟",
-      maternal_uncle: female ? "舅表姊妹" : "舅表兄弟",
-      maternal_aunt: female ? "姨表姊妹" : "姨表兄弟",
-    })[branch] || (female ? "堂表姊妹" : male ? "堂表兄弟" : "堂表兄弟姊妹"),
+      paternal_uncle: female ? "伯母／嬸母" : male ? "伯父／叔父" : "伯叔父母",
+      paternal_aunt: female ? "姑母" : male ? "姑丈" : "姑母／姑丈",
+      maternal_uncle: female ? "舅母" : male ? "舅父" : "舅父母",
+      maternal_aunt: female ? "姨母" : male ? "姨丈" : "姨母／姨丈",
+    })[branch] || "伯叔姑舅姨及其配偶",
+    cousin: (cousinBranch[branch] || "堂表") + (female ? "姊妹" : male ? "兄弟" : "兄弟姊妹"),
     nephew_niece: female ? "侄女／甥女" : male ? "侄兒／外甥" : "侄甥",
     sibling_in_law: "姻親手足", parent_in_law: "姻親長輩",
     child_in_law: "姻親子女", other_in_law: "其他姻親", other: "親屬",
@@ -260,33 +313,15 @@ for (const owner of pages.values()) {
     continue;
   }
 
-  for (const entry of Array.from(owner.kith, normalizeKith)) {
-    if (entry?.relation === "kin" && Array.isArray(entry.path) &&
-      (!entry.path.length || entry.path.some(part =>
-        !["father", "mother", "son", "daughter", "elder_brother", "younger_brother", "elder_sister", "younger_sister", "brother", "sister", "husband", "wife"].includes(part)))) {
-      warnings.add(`${owner.file.path}：path 使用不支援的親屬詞。`);
-      continue;
-    }
-
-    if (!entry || !inverse.has(entry.role)) {
-      warnings.add(
-        `${owner.file.path}：role 只能是 child、parent、sibling、master、disciple 或 lover。`
-      );
-      continue;
-    }
-
-    const target = resolve(entry.person, owner);
-
+  for (const [index, record] of Array.from(owner.kith).entries()) {
+    const location = `${owner.file.path}：kith 第 ${index + 1} 筆`;
+    if (!validKith(record, location)) continue;
+    const target = resolve(record.person, owner);
     if (!target) {
-      warnings.add(
-        `${owner.file.path}：person 無效、尚未建檔或指向自己。`
-      );
+      warnings.add(`${location}：person 無效、尚未建檔或指向自己。`);
       continue;
     }
-
-    if (entry.relation === "kin" && entry.kinship && !plain(entry.note)) {
-      entry.note = kinshipLabel(entry.kinship, entry.branch, target.page.gender);
-    }
+    const entry = normalizeKith(record, owner, target.page, location);
 
     if (
       entry.status != null &&
@@ -697,6 +732,7 @@ function label(page, role, status, seniority, rank, discipleshipGroup, currentDi
     return "手足";
   }
 
+  if (role === "relative") return "親屬";
   if (role === "master") return "師父";
 
   if (role === "disciple") {
@@ -738,20 +774,22 @@ function label(page, role, status, seniority, rank, discipleshipGroup, currentDi
       : "情人";
 }
 
+function reverseKinshipLabel(kind, branch, gender) {
+  if (kind === "uncle_aunt" && branch && branch !== "unknown") {
+    if (branch.startsWith("paternal_")) return gender === "男" ? "侄子" : gender === "女" ? "侄女" : "侄子女";
+    return gender === "男" ? "外甥" : gender === "女" ? "外甥女" : "外甥子女";
+  }
+  return kinshipLabel(inverseKinship[kind], branch, gender);
+}
+
 function reverseKinLabel(path, source) {
-  if (!Array.isArray(path) || !path.length) return "";
   const key = path.join("/");
   const sourceGender = source.gender;
   const male = sourceGender === "男";
   const female = sourceGender === "女";
   const childTerm = (son, daughter, neutral) => male ? son : female ? daughter : neutral;
+  const ancestor = male ? "祖父" : female ? "祖母" : "祖父母";
   const labels = {
-    father: childTerm("兒子", "女兒", "子女"),
-    mother: childTerm("兒子", "女兒", "子女"),
-    son: sourceGender === "女" ? "母親" : sourceGender === "男" ? "父親" : "家長",
-    daughter: sourceGender === "女" ? "母親" : sourceGender === "男" ? "父親" : "家長",
-    husband: sourceGender === "男" ? "妻子" : sourceGender === "女" ? "丈夫" : "配偶",
-    wife: sourceGender === "女" ? "丈夫" : sourceGender === "男" ? "妻子" : "配偶",
     "father/father": childTerm("孫子", "孫女", "孫子女"),
     "father/mother": childTerm("孫子", "孫女", "孫子女"),
     "mother/father": childTerm("外孫", "外孫女", "外孫子女"),
@@ -794,12 +832,12 @@ function reverseKinLabel(path, source) {
     "husband/mother": sourceGender === "女" ? "兒媳婦" : "女婿",
     "wife/father": sourceGender === "男" ? "女婿" : "兒媳婦",
     "wife/mother": sourceGender === "男" ? "女婿" : "兒媳婦",
-    "son/son": childTerm("孫子", "孫女", "孫子女"),
-    "son/daughter": childTerm("孫子", "孫女", "孫子女"),
-    "daughter/son": childTerm("外孫", "外孫女", "外孫子女"),
-    "daughter/daughter": childTerm("外孫", "外孫女", "外孫子女"),
+    "son/son": ancestor, "son/daughter": ancestor,
+    "daughter/son": "外" + ancestor, "daughter/daughter": "外" + ancestor,
   };
-  return labels[key] || "";
+  if (labels[key]) return labels[key];
+  warnings.add(`${source.file.path}：${key} 未定義反向稱謂，暫顯示「親屬」。可填寫 reverse_note。`);
+  return "親屬";
 }
 
 const rows = new Map();
@@ -833,7 +871,7 @@ function add(
   role,
   note,
   display,
-  spouse,
+  former,
   priority,
   seniority,
   rank,
@@ -842,9 +880,11 @@ function add(
 ) {
   if (page.file.path === currentPath) return;
 
+  const groupPath = ["master", "disciple"].includes(role)
+    ? discipleshipGroup ?? (role === "master" ? page.file.path : currentPath)
+    : undefined;
   const key = JSON.stringify([
-    page.file.path,
-    role,
+    page.file.path, role, groupPath, Boolean(former),
     ["sworn", "adopted", "wife", "concubine", "lover"].includes(status) ? status : "",
     role === "relative" ? plain(note) : "",
   ]);
@@ -853,10 +893,6 @@ function add(
   const siblingSeniority = role === "sibling" &&
     (seniority === "older" || seniority === "younger")
     ? seniority : undefined;
-
-  const groupPath = ["master", "disciple"].includes(role)
-    ? discipleshipGroup ?? (role === "master" ? page.file.path : currentPath)
-    : undefined;
   const currentDiscipleshipRank = role === "disciple" && groupPath
     ? discipleshipRanks.get(groupPath)?.get(currentPath)
     : undefined;
@@ -927,7 +963,7 @@ for (const { owner, target, entry } of edges) {
       entry.role,
       entry.note,
       target.display,
-      entry.spouse,
+      entry.former,
       3,
       entry.seniority,
       entry.rank,
@@ -939,14 +975,17 @@ for (const { owner, target, entry } of edges) {
 
 for (const { owner, target, entry } of edges) {
   if (target.page.file.path === currentPath) {
+    let reverseNote = plain(entry.reverse_note);
+    if (!reverseNote && entry.role === "relative") {
+      reverseNote = entry.path ? reverseKinLabel(entry.path, owner)
+        : reverseKinshipLabel(entry.kinship, entry.branch, owner.gender);
+    }
     add(
       owner,
       inverse.get(entry.role),
-      plain(entry.reverse_note) ||
-        (entry.relation === "kin" ? reverseKinLabel(entry.path, owner) : "") ||
-        (entry.role === "lover" ? entry.note : entry.role === "relative" ? "親屬" : ""),
+      reverseNote || (entry.relation === "lover" ? entry.note : ""),
       "",
-      entry.spouse,
+      entry.former,
       2,
       entry.seniority === "older" ? "younger" :
       entry.seniority === "younger" ? "older" :
@@ -1064,11 +1103,11 @@ function orderMembers(members) {
   return result;
 }
 
-const sections = [];
 const roleOrder = new Map([
   ["parent", 0],
   ["sibling", 1],
   ["child", 2],
+  ["relative", 3],
   ["master", 0],
   ["disciple", 1],
   ["lover", 3],
@@ -1100,82 +1139,7 @@ const compareDiscipleshipRows = (first, second) => {
     personSortName(second)
   );
 };
-const sortRows = (group, members) =>
-  group === "discipleship" ? members.sort(compareDiscipleshipRows) : members;
-
-for (const [group, heading] of [
-  ["family", "親屬"],
-  ["friend", "結義"],
-  ["romantic", "情感"],
-]) {
-  let members = Array.from(rows.values())
-    .filter(row => row.group === group)
-    .sort((first, second) => {
-      if (group === "discipleship") {
-        return compareDiscipleshipRows(first, second);
-      }
-
-      const roleDifference =
-        roleOrder.get(first.role) - roleOrder.get(second.role);
-
-      if (roleDifference) return roleDifference;
-      if (first.role === "sibling" && first.status !== second.status) {
-        return first.status === "sworn" ? 1 : -1;
-      }
-      if (first.role === "sibling") {
-        // 本頁、反向連入與推導的手足合併後，先按長幼排序。
-        const seniorityDifference =
-          (seniorityOrder.get(first.seniority) ?? 2) -
-          (seniorityOrder.get(second.seniority) ?? 2);
-        if (seniorityDifference) return seniorityDifference;
-      } else if (!["child", "disciple"].includes(first.role)) {
-        return 0;
-      }
-
-      // 同組內依數字排行、last、未填排列；同排行保持原有次序。
-      const rankGroup = rank => typeof rank === "number" ? 0 :
-        rank === "last" ? 1 : 2;
-      const rankDifference = rankGroup(first.rank) - rankGroup(second.rank);
-      if (rankDifference) return rankDifference;
-      return typeof first.rank === "number" && typeof second.rank === "number"
-        ? first.rank - second.rank : 0;
-    });
-
-  members = orderMembers(members);
-
-  if (!members.length) continue;
-
-  const callouts = members.map(row => {
-    const name = escape(
-      row.display || title(row.page)
-    );
-
-    const destination = row.page.file.path
-      .split("/")
-      .map(encodeURIComponent)
-      .join("/")
-      .replace(
-        /[()]/g,
-        character =>
-          character === "(" ? "%28" : "%29"
-      );
-
-    const personName = row.page.kithText
-      // 避免純文字中的網址或電子郵件被 Markdown 自動轉成連結。
-      ? name.replace(/[:@.]/g, character => `&#${character.charCodeAt(0)};`)
-      : `[${name}](${destination})`;
-
-    const deceased = row.page["歿"] === true ? "（已故）" : "";
-    return (
-      `> [!kith|${group}] **${personName}** ` +
-      `_${escape(row.subtitle + deceased)}_`
-    );
-  });
-
-  sections.push(
-    `### ${heading}\n\n${callouts.join("\n\n")}`
-  );
-}
+const personCell = page => page.kithText ? title(page) : page.file.link;
 
 for (const [group, heading] of [
   ["family", "親屬"],
@@ -1183,19 +1147,39 @@ for (const [group, heading] of [
   ["discipleship", "師門"],
   ["romantic", "情感"],
 ]) {
-  const members = sortRows(
-    group,
-    Array.from(rows.values()).filter(row => row.group === group)
-  );
+  let members = Array.from(rows.values()).filter(row => row.group === group);
   if (!members.length) continue;
+
+  const showMaster = group === "discipleship" && new Set(members.map(row => row.discipleshipGroup)).size > 1;
+  if (group === "discipleship") {
+    members.sort((a, b) => zhuyinCollator.compare(a.discipleshipGroup, b.discipleshipGroup) ||
+      compareDiscipleshipRows(a, b));
+  } else if (group === "family" || group === "friend") {
+    members.sort((first, second) => {
+      const roleDifference = roleOrder.get(first.role) - roleOrder.get(second.role);
+      if (roleDifference) return roleDifference;
+      if (first.role === "sibling") {
+        const seniorityDifference =
+          (seniorityOrder.get(first.seniority) ?? 2) -
+          (seniorityOrder.get(second.seniority) ?? 2);
+        if (seniorityDifference) return seniorityDifference;
+      } else if (first.role !== "child") return 0;
+      if (first.rank === undefined) return second.rank === undefined ? 0 : 1;
+      if (second.rank === undefined) return -1;
+      return compareRank(first.rank, second.rank);
+    });
+    members = orderMembers(members);
+  }
 
   dv.header(3, heading);
   dv.table(
-    ["人物", "關係"],
-    members.map(row => [
-      row.page.kithText ? title(row.page) : row.page.file.link,
-      row.subtitle,
-    ])
+    showMaster ? ["人物", "關係", "師父"] : ["人物", "關係"],
+    members.map(row => {
+      const deceased = (row.page.deceased ?? row.page["歿"]) === true ? "（已故）" : "";
+      const cells = [personCell(row.page), row.subtitle + deceased];
+      if (showMaster) cells.push(personCell(familyPages.get(row.discipleshipGroup)));
+      return cells;
+    })
   );
 }
 
@@ -1204,7 +1188,7 @@ if (learningRows.length) {
   dv.table(
     ["人物", "紀錄"],
     learningRows.map(row => [
-      row.page.kithText ? title(row.page) : row.page.file.link,
+      personCell(row.page),
       row.note || "曾請益",
     ])
   );
