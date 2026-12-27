@@ -27,16 +27,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "BUGS.md",
+                "file": "範本/門派.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "BUGS"
+              "title": "門派"
+            }
+          },
+          {
+            "id": "fb6b76993a05e428",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "new.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "new"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -70,7 +84,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:程",
+                "query": "file:門派",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -218,13 +232,28 @@
       "vscode-editor:新建程式碼檔案": false
     }
   },
-  "active": "4ccade70444a858a",
+  "active": "fb6b76993a05e428",
   "lastOpenFiles": [
-    "人物/崔小玄.md",
+    "門派/玄教.md",
+    "組織/天道閣.md",
+    "new.md",
+    "HANDOFF.md",
+    "程式/所屬人物/view.js",
+    "門派/蕩魔堡.md",
+    "門派/天相宗.md",
+    "門派/根本教.md",
+    "index.md",
+    "人物/百寶娘娘.md",
+    "組織/七絕界.md",
+    "門派/天師宗.md",
+    "範本/門派.md",
+    "程式/所屬人物/README.md",
+    "程式/所屬人物/view.test.cjs",
+    "程式/所屬人物",
     "BUGS.md",
+    "人物/崔小玄.md",
     "程式/人物關係/view.test.cjs",
     "人物/程兆琦.md",
-    "人物/百寶娘娘.md",
     "卷章/骷髏魔軍.md",
     "人物/崔采婷.md",
     "圖片/032.jpg",
@@ -237,18 +266,6 @@
     "卷章/目次/29.md",
     "卷章/目次/28.md",
     "卷章/目次/27.md",
-    "卷章/目次/26.md",
-    "卷章/目次/25.md",
-    "卷章/目次/24.md",
-    "卷章/目次/23.md",
-    "卷章/目次/22.md",
-    "程式/人物關係/YAML規格.md",
-    "人物/淵乙.md",
-    "人物/飛蘿.md",
-    "範本/人物.md",
-    "群英/四大魔君.md",
-    "程式/增添群英.md",
-    "人物/程水若.md",
     "圖片/022.jpg",
     "圖片/021.jpg",
     "圖片/020.jpg",
@@ -260,9 +277,6 @@
     "圖片",
     "兵器/劍",
     "兵器/弓",
-    "兵器/錘",
-    "兵器/罩",
-    "法術",
-    "設定/目次候選.base"
+    "兵器/錘"
   ]
 }
