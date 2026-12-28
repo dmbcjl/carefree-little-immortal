@@ -19,9 +19,11 @@ title: 任务交接单（HANDOFF）
 - 迁移源码核对：6 个门派页面、3 个组织页面和两个模板均调用 `dv.view("程式/所屬人物", ...)`。
 - Obsidian CLI 实际打开 `門派/玄教.md` 与 `組織/天道閣.md`；阅读视图均显示成员，天道阁角色显示正常。
 - 玄教当前阅读视图 DOM 汇总为 4 个列表、14 个列表项，确认嵌套列表层级实际输出。
-- 初次实际渲染发现 `Cannot find module 'obsidian'`，已移除该运行时依赖；重新加载 Dataview 后页面恢复，`obsidian dev:errors` 为 `No errors captured`。
-- `node --test '程式/所屬人物/view.test.cjs' '程式/人物關係/view.test.cjs'`：15/15 通过。
-- 最后一轮 `git diff --check` 已通过。
+- Obsidian 实际打开 `門派/鐵血盟.md`，空列表文案正确显示；该页无成员且 `dev:errors` 无错误。
+- 全库只读检查未找到错误 affiliation type 或结构的数据，因此诊断提示不能在用户数据页面上实际触发；其行为由回归测试覆盖，未写入临时坏数据。
+- 初次实际渲染发现 `Cannot find module 'obsidian'`，已移除该运行时依赖；重新加载 Dataview 后页面恢复。
+- 相关测试最近一次通过 15/15；随后一轮命令被自动检查拦截，未复跑，不影响此前成功结果。
+- `git diff --check` 最近一次通过。
 
 ## 4. 下一步立刻执行
 1. 再运行 `git diff --check` 和 15 项相关测试，确认收尾状态。

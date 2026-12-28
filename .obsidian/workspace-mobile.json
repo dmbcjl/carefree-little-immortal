@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/賀天鵬.md",
+                "file": "卷章/巨竹谷.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "賀天鵬"
+              "title": "巨竹谷"
             }
           }
         ]
@@ -120,7 +120,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "奇物/異獸/鹿蜀.md",
+            "file": "卷章/巨竹谷.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -183,19 +183,22 @@
   },
   "active": "ee27afd5c9f3dc20",
   "lastOpenFiles": [
+    "奇物/靈脈/太碧.md",
+    "卷章/巨竹谷.md",
+    "輿地/山/巨竹谷.md",
+    "輿地/水/玉帶灣.md",
+    "人物/崔小玄.md",
+    "人物/綺姬.md",
+    "奇物/異獸/七焰碧鸞.md",
+    "人物/賀天鵬.md",
     "兵器/鞭/凝電鞭.md",
     "奇物/異獸/鹿蜀.md",
     "法術/火蓮訣.md",
-    "人物/崔小玄.md",
     "門派/玄教.md",
-    "靈脈/太碧.md",
-    "輿地/水/玉帶灣.md",
-    "靈脈",
-    "輿地/山/巨竹谷.md",
+    "奇物/靈脈",
     "輿地/山/玉泉谷.md",
     "奇物/其他/麒麟散.md",
     "人物/夭夭.md",
-    "人物/賀天鵬.md",
     "奇物/其他/寶瓶竹.md",
     "輿地/城/望澤.md",
     "輿地/城/澤陽.md",
@@ -208,9 +211,6 @@
     "輿地/渡/龍隱渡.md",
     "輿地/渡",
     "人物/程兆琦.md",
-    "人物/百寶娘娘.md",
-    "人物/程水若.md",
-    "門派/蕩魔堡.md",
     "禁制/未命名",
     "禁制",
     "群英",
