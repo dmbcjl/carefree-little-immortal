@@ -1,5 +1,19 @@
 [
   {
+    "id": "1798637733295",
+    "time": 1798637733295,
+    "trigger": "discovery",
+    "summary": {
+      "total": 0,
+      "success": 0,
+      "error": 0,
+      "skipped": 0,
+      "discovered": 0,
+      "upToDate": 0
+    },
+    "details": "[]"
+  },
+  {
     "id": "1798435574254",
     "time": 1798435574254,
     "trigger": "discovery",
