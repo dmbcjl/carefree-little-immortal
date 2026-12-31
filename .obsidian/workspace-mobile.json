@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/崔小玄.md",
+                "file": "卷章/妖魔遺孽.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "崔小玄"
+              "title": "妖魔遺孽"
             }
           }
         ]
@@ -120,7 +120,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "人物/崔小玄.md",
+            "file": "卷章/妖魔遺孽.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -183,6 +183,14 @@
   },
   "active": "ee27afd5c9f3dc20",
   "lastOpenFiles": [
+    "人物/程水若.md",
+    "卷章/妖魔遺孽.md",
+    "人物/賀天鵬.md",
+    "人物/崔小玄.md",
+    "法術/借形術.md",
+    "法術/未命名.md",
+    "人物/摘霞.md",
+    "輿地/山/千翠山.md",
     "人物/婀妍.md",
     "奇物/符籙/相思符.md",
     "建築/神工井.md",
@@ -197,19 +205,11 @@
     "奇物/符籙/空空如也.md",
     "奇物/符籙/勾魂蝶.md",
     "奇物/植物/玉紅草.md",
-    "人物/崔小玄.md",
     "奇物/植物",
-    "人物/賀天鵬.md",
     "輿地/原/大澤平原.md",
     "奇物/異獸/狡蛛.md",
     "奇物/異獸/食腦蛛.md",
     "奇物/異獸/虎蜘蛛.md",
-    "奇物/異獸 1/骷髏.md",
-    "奇物/異獸 1/鹿蜀.md",
-    "奇物/異獸 1/火光獸.md",
-    "奇物/異獸 1/七焰碧鸞.md",
-    "奇物/異獸 1/神焰獸.md",
-    "奇物/異獸 1/太古紫角犀.md",
     "奇物/異獸 1",
     "奇物/珍饈 1",
     "奇物/珍饈",
