@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "卷章/妖魔遺孽.md",
+                "file": "人物/婀妍.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "妖魔遺孽"
+              "title": "婀妍"
             }
           }
         ],
@@ -70,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:門派",
+                "query": "file:兵器",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -94,7 +94,8 @@
               "title": "書籤"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -220,6 +221,12 @@
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
+    "兵器/弓/木母弓.md",
+    "範本/兵器.md",
+    "人物/婀妍.md",
+    "人物/無上聖母.md",
+    "卷章/妖魔遺孽.md",
+    "人物/重元子.md",
     "卷章/目次/50.md",
     "卷章/目次/49.md",
     "卷章/目次/48.md",
@@ -230,7 +237,6 @@
     "卷章/目次/43.md",
     "卷章/目次/42.md",
     "卷章/目次/41.md",
-    "人物/重元子.md",
     "組織/天道閣.md",
     "建築/大澤古兵營.md",
     "範本/門派.md",
@@ -243,11 +249,6 @@
     "程式/卷章目次.md",
     "程式/組織人物.md",
     "程式/門派人物.md",
-    "BUGS.md",
-    "HANDOFF.md",
-    "index.md",
-    "法寶/紫犀釵.md",
-    "卷章/巨竹谷.md",
     "圖片/042.jpg",
     "圖片/041.jpg",
     "圖片/040.jpg",
