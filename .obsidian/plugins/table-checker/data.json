@@ -1,0 +1,9 @@
+{
+  "flagMissingCells": true,
+  "flagJoined": true,
+  "showStatusBar": true,
+  "excludedFolders": "",
+  "ignored": [
+    "cells\u0000人物/骷髏老祖.md\u0000type | stat"
+  ]
+}
