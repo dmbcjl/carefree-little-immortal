@@ -1,5 +1,19 @@
 [
   {
+    "id": "1798697444764",
+    "time": 1798697444764,
+    "trigger": "startup",
+    "summary": {
+      "total": 4,
+      "success": 0,
+      "error": 0,
+      "skipped": 3,
+      "discovered": 1,
+      "upToDate": 0
+    },
+    "details": "[{\"id\":\"nested-properties\",\"type\":\"plugin\",\"name\":\"nested-properties\",\"status\":\"discovered_new\",\"sourceRepo\":\"yunrr/obsidian-translations\",\"targetVersion\":\"1.0.1\",\"scoreBreakdown\":{\"version\":25,\"popularity\":3,\"freshness\":5,\"total\":33}}]"
+  },
+  {
     "id": "1798694913846",
     "time": 1798694913846,
     "trigger": "discovery",

@@ -399,7 +399,7 @@
     "Chico890921/obsidian-translations"
   ],
   "defaultCloudRepo": "",
-  "managerTab": "plugins",
+  "managerTab": "auto",
   "pluginViewMode": "list",
   "themeViewMode": "grid",
   "autoSave": true,
@@ -413,5 +413,5 @@
   ],
   "autoExcludeList": [],
   "autoScanMode": "incremental",
-  "lastAutoCheckTime": 1798694913845
+  "lastAutoCheckTime": 1798697444751
 }

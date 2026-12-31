@@ -160,6 +160,22 @@
       },
       "updatedAt": 1797489415366,
       "createdAt": 1797489415366
+    },
+    "HEAh4XE8gAdwLCvjieogE15yB-yiu3NA": {
+      "id": "HEAh4XE8gAdwLCvjieogE15yB-yiu3NA",
+      "plugin": "nested-properties",
+      "title": "Nested Properties",
+      "type": "plugin",
+      "origin": "cloud",
+      "isActive": true,
+      "checksum": "1c574f4657f5aae710acdfe4981d41123565a853c5661cb10b6c42c5c892f66b",
+      "cloud": {
+        "owner": "yunrr",
+        "repo": "obsidian-translations",
+        "hash": "50dd9adc50dd9adc50dd9adc50dd9adc"
+      },
+      "updatedAt": 1798697444339,
+      "createdAt": 1798697444339
     }
   }
 }
