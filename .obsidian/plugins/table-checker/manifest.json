@@ -1,0 +1,11 @@
+{
+	"id": "table-checker",
+	"name": "Table Checker",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.7",
+	"description": "Find tables that don't render, rows with too many or too few cells, links that split a cell and text pulled into a table, and fix them in place.",
+	"author": "Brian Zucker",
+	"authorUrl": "https://github.com/bzucker4",
+	"fundingUrl": "https://github.com/sponsors/bzucker4",
+	"isDesktopOnly": false
+}

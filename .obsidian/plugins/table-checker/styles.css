@@ -1,0 +1,89 @@
+.table-checker-modal .table-checker-summary {
+	margin-bottom: var(--size-4-3);
+}
+
+.table-checker-group h3 {
+	margin-top: var(--size-4-4);
+}
+
+.table-checker-row {
+	padding: var(--size-4-3) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.table-checker-row-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1) var(--size-4-3);
+	align-items: baseline;
+}
+
+.table-checker-header,
+.table-checker-code {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+	word-break: break-all;
+}
+
+.table-checker-header {
+	font-weight: var(--font-semibold);
+}
+
+.table-checker-lines {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+	margin-top: var(--size-4-2);
+}
+
+.table-checker-quote {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1) var(--size-4-2);
+	align-items: baseline;
+	padding: var(--size-4-1) var(--size-4-2);
+	border-left: 2px solid var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.table-checker-line-link {
+	flex: none;
+}
+
+.table-checker-muted,
+.table-checker-note {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	word-break: break-word;
+}
+
+.table-checker-line .table-checker-muted {
+	padding-left: var(--size-4-3);
+}
+
+.table-checker-note {
+	margin-top: var(--size-4-1);
+}
+
+.table-checker-note:empty {
+	display: none;
+}
+
+.table-checker-done .table-checker-lines {
+	opacity: 0.5;
+}
+
+.table-checker-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-2);
+}
+
+.table-checker-more {
+	margin-top: var(--size-4-3);
+}
+
+.table-checker-status-bar {
+	cursor: pointer;
+}

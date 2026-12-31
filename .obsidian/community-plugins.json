@@ -11,5 +11,6 @@
   "i18n",
   "regex-replace",
   "vscode-editor",
-  "nested-properties"
+  "nested-properties",
+  "table-checker"
 ]
