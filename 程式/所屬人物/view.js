@@ -45,7 +45,25 @@ const collator = new Intl.Collator("zh-Hant", {
   sensitivity: "base",
 });
 const compare = (a, b) => collator.compare(plain(a), plain(b));
-const root = { members: new Map() };
+const root = { level: 2, members: new Map(), children: new Map() };
+
+// 只用「構成」下的標題建樹，保留筆記順序，不把說明文字當成單位。
+if (config.type === "organization") {
+  const file = dv.app.vault.getAbstractFileByPath(currentPath);
+  const headings = dv.app.metadataCache.getFileCache(file)?.headings ?? [];
+  const start = headings.findIndex(h => h.level === 2 && h.heading.trim() === "構成");
+  const stack = [root];
+  for (const { level, heading } of start < 0 ? [] : headings.slice(start + 1)) {
+    if (level <= 2) break;
+    while (stack.at(-1).level >= level) stack.pop();
+    const { children } = stack.at(-1);
+    const unit = plain(heading);
+    if (!children.has(unit)) {
+      children.set(unit, { level, members: new Map(), children: new Map() });
+    }
+    stack.push(children.get(unit));
+  }
+}
 
 function resolve(reference, ownerPath, folder) {
   let linkpath = reference?.path;
@@ -164,8 +182,24 @@ function validateEntry(page, entry) {
     return undefined;
   }
 
+  let node = root;
+  if (config.type === "organization" && entry.units != null) {
+    if (!dv.isArray(entry.units) || Array.from(entry.units).some(unit => typeof unit !== "string" || !plain(unit))) {
+      warnings.add(`${page.file.path}：affiliation.units 須為非空白文字組成的清單。`);
+      return undefined;
+    }
+    for (const unit of entry.units) {
+      node = node.children.get(plain(unit));
+      if (!node) {
+        warnings.add(`${page.file.path}：組織「構成」中找不到所屬路徑「${Array.from(entry.units).join(" → ")}」。`);
+        return undefined;
+      }
+    }
+  }
+
   const record = {
     page,
+    node,
     alias: plain(entry.alias),
     roles: (dv.isArray(entry.role) ? Array.from(entry.role) : [entry.role])
       .filter(role => typeof role === "string")
@@ -185,15 +219,15 @@ function validateEntry(page, entry) {
 }
 
 function addMember(record) {
-  const { page, alias, roles } = record;
+  const { page, alias, roles, node } = record;
   const path = page.file.path;
-  if (!root.members.has(path)) {
+  if (!node.members.has(path)) {
     const member = { page, aliases: new Set(), roles: new Set() };
     for (const key of config.sortFields) member[key] = record[key];
-    root.members.set(path, member);
+    node.members.set(path, member);
   }
 
-  const member = root.members.get(path);
+  const member = node.members.get(path);
   for (const key of config.sortFields) {
     if (record[key] == null) continue;
     if (member[key] != null && member[key] !== record[key]) {
@@ -230,6 +264,23 @@ function compareRelations(a, b) {
   return relationRank(a) - relationRank(b) ||
     compare(a.other || "", b.other || "") ||
     compare(a.self, b.self);
+}
+
+function memberLine(member, depth) {
+  const roles = Array.from(member.roles).sort(compare).map(escape).join("、");
+  const alias = Array.from(member.aliases).sort(compare).join("、");
+  const label = [roles, makeLink(member.page, alias)].filter(Boolean).join("——");
+  return `${"  ".repeat(depth)}- ${label}`;
+}
+
+function renderUnits(node, depth = 0) {
+  const lines = Array.from(node.members.values()).sort(compareMembers)
+    .map(member => memberLine(member, depth));
+  for (const [unit, child] of node.children) {
+    const nested = renderUnits(child, depth + 1);
+    if (nested.length) lines.push(`${"  ".repeat(depth)}- **${escape(unit)}**`, ...nested);
+  }
+  return lines;
 }
 
 function renderMembers() {
@@ -294,10 +345,7 @@ function renderMembers() {
   const lines = [];
   function visit(group, depth) {
     for (const member of group.sort(compareMembers)) {
-      const roles = Array.from(member.roles).sort(compare).map(escape).join("、");
-      const alias = Array.from(member.aliases).sort(compare).join("、");
-      const label = [roles, makeLink(member.page, alias)].filter(Boolean).join("——");
-      lines.push(`${"  ".repeat(depth)}- ${label}`);
+      lines.push(memberLine(member, depth));
       visit(children.get(member.page.file.path) ?? [], depth + 1);
     }
   }
@@ -305,7 +353,7 @@ function renderMembers() {
   return lines;
 }
 
-const lines = renderMembers();
+const lines = root.children.size ? renderUnits(root) : renderMembers();
 dv.el("div", lines.join("\n") || config.empty);
 
 if (warnings.size) {

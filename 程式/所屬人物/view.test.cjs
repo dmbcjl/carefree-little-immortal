@@ -42,7 +42,10 @@ async function render(current, pages, input) {
     current: () => current,
     pages: () => pages.filter(page => page.file.path.startsWith("人物/")),
     isArray: Array.isArray,
-    app: { metadataCache: { getFirstLinkpathDest: resolveFile } },
+    app: {
+      vault: { getAbstractFileByPath: resolveFile },
+      metadataCache: { getFirstLinkpathDest: resolveFile, getFileCache: file => getPage(file.path) },
+    },
     container: {},
     component: {},
     el: (tag, text) => markdown.push(`${tag}:${text}`),
@@ -143,6 +146,60 @@ test("同一人物合併多個 role 和 alias", async () => {
   assert.equal((text.match(/人物\/甲\.md/g) ?? []).length, 1);
   assert.match(text, /長老、護法/);
   assert.match(text, /玄甲、甲真人/);
+});
+
+test("增添所屬與組織視圖按構成標題的完整路徑分組", async () => {
+  const org = group("組織", "天庭");
+  org.headings = [
+    [3, "前文"], [2, "構成"], [3, "雷府"], [4, "天雷院"], [4, "社令院"],
+    [3, "別府"], [4, "社令院"], [2, "人物"], [3, "後文"],
+  ].map(([level, heading]) => ({ level, heading }));
+  const page = person("青耳灰");
+  const macro = readFileSync(join(__dirname, "../增添所屬.md"), "utf8").match(/```js\r?\n([\s\S]*?)```/)[1];
+  const script = {};
+  const notices = [];
+  new Function("module", "Notice", macro)(script, function Notice(message) { notices.push(message); });
+  const app = {
+    workspace: { getActiveFile: () => page.file },
+    vault: { getMarkdownFiles: () => [{ ...org.file, basename: org.title }] },
+    metadataCache: { getFileCache: () => org },
+    fileManager: { processFrontMatter: async (_, edit) => edit(page) },
+  };
+  const add = (units, status = "現任") => script.exports({ app, quickAddApi: {
+    suggester: async (_, items) => items.at(-1),
+    requestInputs: async fields => {
+      const field = fields.find(f => f.id === "units");
+      assert.deepEqual(field.options, ["直屬天庭", "雷府", "雷府 → 天雷院", "雷府 → 社令院", "別府", "別府 → 社令院"]);
+      return { status, units };
+    },
+  } });
+  await add("雷府 → 社令院");
+  assert.deepEqual(page.affiliation, [{ name: link("組織/天庭"), type: "organization", units: ["雷府", "社令院"] }]);
+  await add("雷府 → 社令院");
+  assert.match(notices.at(-1), /已存在/);
+  await add("雷府 → 天雷院", "曾屬");
+  await add("別府 → 社令院");
+  assert.equal(page.affiliation.length, 3);
+  const direct = person("直屬", [{ name: link("組織/天庭"), type: "organization" }]);
+  const result = await render(org, [org, page, direct]);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(decodeURIComponent(result.markdown[0]), [
+    "div:- [直屬](<人物/直屬.md>)",
+    "- **雷府**", "  - **社令院**", "    - [青耳灰](<人物/青耳灰.md>)",
+    "- **別府**", "  - **社令院**", "    - [青耳灰](<人物/青耳灰.md>)",
+  ].join("\n"));
+});
+
+test("錯誤格式與不完整路徑會提示，不猜測所屬單位", async () => {
+  const org = group("組織", "天庭");
+  org.headings = [{ level: 2, heading: "構成" }, { level: 3, heading: "雷府" }, { level: 4, heading: "社令院" }];
+  const entry = { name: link("組織/天庭"), type: "organization" };
+  const result = await render(org, [org, person("甲", [
+    { ...entry, units: "雷府" }, { ...entry, units: ["社令院"] },
+  ])]);
+  assert.match(result.warnings.join("\n"), /affiliation.*units/);
+  assert.match(result.warnings.join("\n"), /找不到所屬路徑/);
+  assert.match(result.markdown[0], /尚無/);
 });
 
 test("師徒循環關係會提示並略過形成循環的連線", async () => {

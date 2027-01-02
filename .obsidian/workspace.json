@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "人物/九天應元雷聲普化天尊.md",
+                "file": "人物/青耳灰.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -35,7 +35,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "九天應元雷聲普化天尊"
+              "title": "青耳灰"
             }
           }
         ],
@@ -73,7 +73,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:羅睺",
+                "query": "file:灰",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -117,7 +117,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "人物/九天應元雷聲普化天尊.md",
+                "file": "人物/青耳灰.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -136,7 +136,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "人物/九天應元雷聲普化天尊.md",
+                "file": "人物/青耳灰.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -223,11 +223,12 @@
       "table-checker:Check tables in all notes": false
     }
   },
-  "active": "4cdb858af5413695",
+  "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "卷章/威震大澤.md",
     "人物/九天應元雷聲普化天尊.md",
+    "人物/青耳灰.md",
     "組織/天庭.md",
+    "卷章/威震大澤.md",
     "人物/羅睺.md",
     "群英/欲界四大阿修羅王.md",
     "群英/四大魔君.md",
@@ -256,7 +257,6 @@
     "圖片/052.jpg",
     "圖片/051.jpg",
     "圖片/050.jpg",
-    "氏族/巨竹谷靈竹族.md",
     "氏族",
     "程式/人物關係/view.js",
     "程式/所屬人物/view.js",
