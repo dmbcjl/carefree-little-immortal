@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "卷章/威震大澤.md",
+                "file": "人物/九天應元雷聲普化天尊.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -35,7 +35,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "威震大澤"
+              "title": "九天應元雷聲普化天尊"
             }
           }
         ],
@@ -73,7 +73,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:人物",
+                "query": "file:羅睺",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -97,8 +97,7 @@
               "title": "書籤"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -118,7 +117,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "人物/重元子.md",
+                "file": "人物/九天應元雷聲普化天尊.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -137,6 +136,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "人物/九天應元雷聲普化天尊.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -223,10 +223,18 @@
       "table-checker:Check tables in all notes": false
     }
   },
-  "active": "4ccade70444a858a",
+  "active": "4cdb858af5413695",
   "lastOpenFiles": [
-    "卷章/目次/51.md",
     "卷章/威震大澤.md",
+    "人物/九天應元雷聲普化天尊.md",
+    "組織/天庭.md",
+    "人物/羅睺.md",
+    "群英/欲界四大阿修羅王.md",
+    "群英/四大魔君.md",
+    "人物/七絕魔君.md",
+    "輿地/界/欲界.md",
+    "氏族/阿修羅族.md",
+    "卷章/目次/51.md",
     "卷章/目次/60.md",
     "卷章/目次/59.md",
     "卷章/目次/58.md",
@@ -249,15 +257,7 @@
     "圖片/051.jpg",
     "圖片/050.jpg",
     "氏族/巨竹谷靈竹族.md",
-    "人物/婀妍.md",
-    "法寶/拘木令.md",
-    "法寶/解木令.md",
-    "法寶/啟木令.md",
-    "人物/骷髏老祖.md",
     "氏族",
-    "人物/武翩躚.md",
-    "卷章/目次/29.md",
-    "法寶/如意囊.md",
     "程式/人物關係/view.js",
     "程式/所屬人物/view.js",
     "圖片/042.jpg",
