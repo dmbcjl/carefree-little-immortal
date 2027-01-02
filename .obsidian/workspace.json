@@ -27,12 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "輿地/山/巨竹谷.md",
+                "file": "卷章/威震大澤.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "巨竹谷"
+              "title": "威震大澤"
             }
           }
         ],
@@ -70,8 +73,8 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:令",
-                "matchingCase": false,
+                "query": "file:人物",
+                "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
@@ -94,7 +97,8 @@
               "title": "書籤"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -221,9 +225,18 @@
   },
   "active": "4ccade70444a858a",
   "lastOpenFiles": [
-    "卷章/妖魔遺孽.md",
-    "人物/夏小婉.md",
+    "卷章/目次/51.md",
     "輿地/山/巨竹谷.md",
+    "設定/人物.md",
+    "範本/人物.md",
+    "卷章/威震大澤.md",
+    "人物/李夢棠.md",
+    "人物/夏小婉.md",
+    "人物/程水若.md",
+    "圖片/062.jpg",
+    "圖片/061.jpg",
+    "圖片/060.jpg",
+    "卷章/妖魔遺孽.md",
     "圖片/052.jpg",
     "圖片/051.jpg",
     "圖片/050.jpg",
@@ -245,12 +258,6 @@
     "人物/蚩尤.md",
     "卷章/孤島春色.md",
     "範本/卷章.md",
-    "範本/兵器.md",
-    "法寶/七焰玄虹鑒.md",
-    "法寶/辟邪霹靂.md",
-    "奇物/符籙/相思符.md",
-    "兵器/弓/木母弓.md",
-    "人物/無上聖母.md",
     "程式/人物關係/view.js",
     "程式/所屬人物/view.js",
     "圖片/042.jpg",
@@ -260,9 +267,6 @@
     "程式/所屬人物",
     "程式/人物關係/view.test.cjs",
     "圖片/032.jpg",
-    "圖片/031.jpg",
-    "圖片/030.jpg",
-    "圖片/022.jpg",
     "程式/人物關係",
     "圖片",
     "兵器/劍",
